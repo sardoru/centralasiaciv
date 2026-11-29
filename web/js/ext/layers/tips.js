@@ -17,7 +17,7 @@ defaults({
   "layers.route_note": "Both directions summed. Drawn between each zone's largest city: the data records where freight starts and ends, not its route.",
 });
 import { FORT_KINDS, fortKind, WONDER_KINDS } from "../../render/art/sites.js";
-import { MODE_STYLE } from "../../render/art/improvements.js";
+import { MODE_STYLE, PIPELINE_STYLE } from "../../render/art/improvements.js";
 
 const muted = (s) => `<span class="muted">${s}</span>`;
 const num = (n, d = 1) => (n == null || !Number.isFinite(n) ? "–" : compact(n));
@@ -129,6 +129,39 @@ export const tips = {
     if (modes) lines.push(modes);
     if (com) lines.push(`Top commodity: ${esc(com)}`);
     lines.push(muted(rich("layers.route_note")));
+    return lines.join("<br>");
+  },
+  pipeline(pl) {
+    const st = PIPELINE_STYLE[pl.sys]?.label || "Gas pipeline";
+    const statusLabel = { operating: "Operating", partial: "Partial / seasonal", planned: "Planned" }[pl.status] || pl.status;
+    const lines = [
+      `<b>${esc(pl.name)}</b>`,
+      `${esc(st)} · ${esc(statusLabel)}${pl.reversed ? " · reverse flow" : ""}`,
+    ];
+    if (pl.cap_bcm != null || pl.flow_bcm != null) {
+      const parts = [];
+      if (pl.cap_bcm != null) parts.push(`Design <b>${esc(pl.cap_bcm)} bcm/yr</b>`);
+      if (pl.flow_bcm != null) parts.push(`Flow <b>${esc(pl.flow_bcm)} bcm/yr</b>${pl.flow_year ? ` (${esc(pl.flow_year)})` : ""}`);
+      lines.push(parts.join(" · "));
+    }
+    if (pl.detail) lines.push(muted(esc(pl.detail)));
+    return lines.join("<br>");
+  },
+  compressor(cs) {
+    const lines = [
+      `<b>${esc(cs.name)}</b> ${muted("Compressor station · UZ")}`,
+      esc(cs.tag || cs.operator || "Gas trunk compressor station"),
+    ];
+    if (cs.val) lines.push(`<b>${esc(cs.val)}</b>`);
+    if (cs.detail) lines.push(muted(esc(cs.detail)));
+    return lines.join("<br>");
+  },
+  gas_border(b) {
+    const lines = [
+      `<b>${esc(b.name)}</b> ${muted("Gas border metering")}`,
+    ];
+    if (b.val) lines.push(`<b>${esc(b.val)}</b>`);
+    if (b.detail) lines.push(muted(esc(b.detail)));
     return lines.join("<br>");
   },
 };

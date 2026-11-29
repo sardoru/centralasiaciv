@@ -227,9 +227,9 @@ CITIES = [
 # (type, name, state, lon, lat, value, detail)
 EXTRA_RESOURCES = [
     # Major recently commissioned power plants not in 2018 WRI v1.3.0
+    # (Note: Uzbekistan's 18 gas power stations, 38 gas fields, 12 processing/GTL/fertilizer plants & 4 UGS
+    #  are loaded deduplicated from pipeline/uz_gas_data.json.)
     ("hydro", "Rogun Hydropower Project", "TJ", 69.776, 38.685, 3600, "Under phased commissioning (Units 1–2 online; 3,600 MW planned), Vakhsh River"),
-    ("gas_plant", "Syrdarya 1,500 MW CCGT", "UZ", 68.678, 40.228, 1500, "ACWA Power modern combined-cycle gas plant, Syrdarya"),
-    ("gas_plant", "Talimarjan CCGT Expansion", "UZ", 65.565, 38.496, 1700, "Combined-cycle natural gas power complex, Kashkadarya"),
     ("wind", "Zarafshan 500 MW Wind Farm", "UZ", 64.550, 41.480, 500, "Masdar utility-scale wind farm, Navoiy desert"),
     ("solar", "Nur Navoi & Sherabad Solar", "UZ", 65.250, 40.150, 457, "Utility-scale solar PV complex, Navoiy"),
     ("solar", "Samarkand & Jizzakh Solar", "UZ", 66.520, 39.780, 440, "Masdar solar PV complexes, Samarkand"),
@@ -271,13 +271,10 @@ EXTRA_RESOURCES = [
     ("oil", "Uzen & Kalamkas Oil Fields", "KZ", 52.920, 43.380, 12000, "Mangystau Peninsula onshore oil producing basin"),
     ("oil", "Zhanazhol & Kenkiyak Oil", "KZ", 57.320, 48.350, 8500, "Pre-Caspian eastern flank oil & gas fields, Aktobe"),
     ("oil", "Kumkol Oil Field", "KZ", 65.580, 46.420, 6200, "South Turgay basin oil producing hub, Kyzylorda"),
-    ("gas", "Karachaganak Gas-Condensate Field", "KZ", 53.330, 51.250, 15000, "Supergiant gas & condensate field, West Kazakhstan"),
-    ("gas", "Galkynysh Supergiant Gas Field", "TM", 62.520, 37.250, 45000, "World's second-largest natural gas field, Mary Region"),
-    ("gas", "Dauletabad & Bagtyyarlyk Gas", "TM", 61.350, 36.450, 18000, "Major Amu Darya & Murgab natural gas production zones"),
+    ("gas", "Karachaganak Gas-Condensate Field", "KZ", 53.330, 51.250, 19.0, "Supergiant gas & condensate field (~19 bcm/yr gross output), West Kazakhstan"),
+    ("gas", "Galkynysh Supergiant Gas Field", "TM", 62.520, 37.250, 30.0, "World's second-largest natural gas field (~30 bcm/yr Stage 1 capacity), Mary Region"),
+    ("gas", "Dauletabad & Bagtyyarlyk Gas", "TM", 61.350, 36.450, 25.0, "Major Amu Darya & Murgab natural gas production zones (~25 bcm/yr combined)"),
     ("oil", "Cheleken & Nebitdag Oil Fields", "TM", 53.350, 39.420, 9000, "West Turkmenistan Caspian oil & gas basin, Balkan"),
-    ("gas", "Shurtan & Kandym Gas Complex", "UZ", 65.720, 38.520, 22000, "Major gas extraction, processing & GTL hub, Kashkadarya & Bukhara"),
-    ("gas", "Gazli & Mubarek Gas Basin", "UZ", 63.450, 40.130, 19000, "Historic Bukhara-Khiva natural gas & underground storage hub"),
-    ("gas", "Surgil / Ustyurt Gas-Chemical", "UZ", 58.250, 44.320, 11000, "Ustyurt Plateau gas field & polymer complex, Karakalpakstan"),
 ]
 
 # 36 Central Asian Wonders across the 4 published rules
@@ -446,6 +443,7 @@ TRADE_CORRIDORS = [
     ("aktobe", "atyrau", 6800, 14200, {"pipeline": 0.52, "rail": 0.34, "truck": 0.14}, "17"),
     ("ashgabat", "turkmenbashi", 5800, 11500, {"pipeline": 0.46, "rail": 0.36, "truck": 0.18}, "18"),
     ("tashkent", "bukhara", 6400, 9800, {"rail": 0.52, "pipeline": 0.26, "truck": 0.22}, "20"),
+    ("aktobe", "bukhara", 2600, 4650, {"pipeline": 0.88, "rail": 0.12}, "19"),
     ("samarkand", "dushanbe", 2400, 3200, {"truck": 0.64, "rail": 0.36}, "03"),
     ("osh", "fergana", 2100, 2900, {"truck": 0.84, "rail": 0.16}, "03"),
 ]

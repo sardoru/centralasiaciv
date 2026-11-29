@@ -746,3 +746,135 @@ function paintMarker(g, upx, kind, ring) {
     g.beginPath(); for (const cx of [-0.38, 0.3]) { g.moveTo(cx + 0.06, 0.38); g.arc(cx, 0.38, 0.06, 0, Math.PI * 2); } g.fill();
   }
 }
+
+// --- gas pipelines, compressor stations & border metering points ---------------------------------------------------
+
+export const PIPELINE_STYLE = {
+  china: { color: "#2ec4b6", label: "Central Asia–China", w: 2.5 },
+  cac:   { color: "#e06c4d", label: "Central Asia–Center", w: 2.3 },
+  bu:    { color: "#d4a24c", label: "Bukhara–Ural", w: 2.0 },
+  dom:   { color: "#5fa8d3", label: "Domestic trunk", w: 1.7 },
+  exp:   { color: "#b07ce0", label: "Cross-border link", w: 1.8 },
+};
+
+/** infrastructure.json pipelines / compressors / gas_borders -> prepared static-layer geometry (world km). */
+export function preparePipelines(infra) {
+  const lines = [];
+  for (const pl of infra?.pipelines || []) {
+    const pts = pl?.pts;
+    if (!Array.isArray(pts) || pts.length < 4) continue;
+    const path = new Path2D();
+    let x0 = Infinity, y0 = Infinity, x1 = -Infinity, y1 = -Infinity;
+    for (let k = 0; k < pts.length; k += 2) {
+      const x = pts[k], y = pts[k + 1];
+      if (k === 0) path.moveTo(x, y);
+      else path.lineTo(x, y);
+      if (x < x0) x0 = x;
+      if (x > x1) x1 = x;
+      if (y < y0) y0 = y;
+      if (y > y1) y1 = y;
+    }
+    const st = PIPELINE_STYLE[pl.sys] || PIPELINE_STYLE.dom;
+    lines.push({ pl, pts, path, bbox: [x0, y0, x1, y1], style: st });
+  }
+  const compressors = (infra?.compressors || []).filter((c) => Number.isFinite(c?.x) && Number.isFinite(c?.y));
+  const borders = (infra?.gas_borders || []).filter((b) => Number.isFinite(b?.x) && Number.isFinite(b?.y));
+  if (!lines.length && !compressors.length && !borders.length) return null;
+  return { lines, compressors, borders };
+}
+
+/** Draw deduplicated gas pipelines, plus compressor & border nodes once zoomed in (world transform, km). */
+export function drawPipelines(ctx, net, vp, o) {
+  if (!net) return;
+  const s = vp.s;
+  const pad = 24 / s;
+  const zoomBoost = Math.max(0.75, Math.min(1.45, 0.72 + o.Rpx / 48));
+  ctx.save();
+  ctx.lineCap = "round";
+  ctx.lineJoin = "round";
+
+  const ordered = [...net.lines].sort((a, b) => {
+    const rank = (x) => (x.pl.status === "planned" ? 0 : x.pl.sys === "dom" ? 1 : x.pl.sys === "exp" ? 2 : 3);
+    return rank(a) - rank(b);
+  });
+  for (const item of ordered) {
+    const b = item.bbox;
+    if (b[2] < vp.x0 - pad || b[0] > vp.x1 + pad || b[3] < vp.y0 - pad || b[1] > vp.y1 + pad) continue;
+    const isMajor = item.pl.sys === "china" || item.pl.sys === "cac" || item.pl.sys === "bu";
+    if (!isMajor && o.Rpx < 8) continue;
+    const wPx = item.style.w * zoomBoost;
+    const dashed = item.pl.status === "planned" ? [6 / s, 4 / s] : item.pl.status === "partial" ? [9 / s, 3.5 / s] : [];
+    ctx.setLineDash(dashed);
+    ctx.strokeStyle = "rgba(12, 10, 6, .72)";
+    ctx.lineWidth = (wPx + 2.0) / s;
+    ctx.stroke(item.path);
+    ctx.strokeStyle = item.style.color;
+    ctx.lineWidth = wPx / s;
+    ctx.stroke(item.path);
+  }
+  ctx.setLineDash([]);
+
+  if (o.Rpx >= 14) {
+    const rCs = Math.max(3.2, Math.min(5.2, 2.6 + o.Rpx * 0.06)) / s;
+    for (const c of net.compressors) {
+      if (c.x < vp.x0 - pad || c.x > vp.x1 + pad || c.y < vp.y0 - pad || c.y > vp.y1 + pad) continue;
+      ctx.beginPath();
+      ctx.moveTo(c.x, c.y - rCs);
+      ctx.lineTo(c.x + rCs, c.y);
+      ctx.lineTo(c.x, c.y + rCs);
+      ctx.lineTo(c.x - rCs, c.y);
+      ctx.closePath();
+      ctx.fillStyle = "#f2c94c";
+      ctx.fill();
+      ctx.strokeStyle = "rgba(18, 12, 6, .92)";
+      ctx.lineWidth = 1.2 / s;
+      ctx.stroke();
+    }
+    const rB = Math.max(3.4, Math.min(5.5, 2.8 + o.Rpx * 0.065)) / s;
+    for (const b of net.borders) {
+      if (b.x < vp.x0 - pad || b.x > vp.x1 + pad || b.y < vp.y0 - pad || b.y > vp.y1 + pad) continue;
+      ctx.fillStyle = "#e06c4d";
+      ctx.fillRect(b.x - rB, b.y - rB, rB * 2, rB * 2);
+      ctx.strokeStyle = "#f6eed8";
+      ctx.lineWidth = 1.2 / s;
+      ctx.strokeRect(b.x - rB, b.y - rB, rB * 2, rB * 2);
+    }
+  }
+  ctx.restore();
+}
+
+/** Hit-test pipelines layer: border points -> compressor stations -> pipeline polylines. */
+export function hitPipeline(net, x, y, Rpx, s) {
+  if (!net || !s) return null;
+  const nodeTol = 9 / s;
+  if (Rpx >= 14) {
+    let bestB = null, bestBD = nodeTol;
+    for (const b of net.borders) {
+      const d = Math.hypot(x - b.x, y - b.y);
+      if (d < bestBD) { bestBD = d; bestB = b; }
+    }
+    if (bestB) return { kind: "gas_border", data: bestB };
+
+    let bestC = null, bestCD = nodeTol;
+    for (const c of net.compressors) {
+      const d = Math.hypot(x - c.x, y - c.y);
+      if (d < bestCD) { bestCD = d; bestC = c; }
+    }
+    if (bestC) return { kind: "compressor", data: bestC };
+  }
+
+  const lineTol = 7 / s;
+  let bestL = null, bestLD = lineTol;
+  for (const item of net.lines) {
+    const b = item.bbox;
+    if (x < b[0] - lineTol || x > b[2] + lineTol || y < b[1] - lineTol || y > b[3] + lineTol) continue;
+    const isMajor = item.pl.sys === "china" || item.pl.sys === "cac" || item.pl.sys === "bu";
+    if (!isMajor && Rpx < 8) continue;
+    const p = item.pts;
+    for (let k = 2; k < p.length; k += 2) {
+      const d = segDist(x, y, p[k - 2], p[k - 1], p[k], p[k + 1]);
+      if (d < bestLD) { bestLD = d; bestL = item.pl; }
+    }
+  }
+  return bestL ? { kind: "pipeline", data: bestL } : null;
+}

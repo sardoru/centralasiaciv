@@ -154,6 +154,8 @@ export function mount(ctx) {
     const t = typeById.get(r.type);
     if (!fin(r.value)) return "–";
     if (t?.unit === "MW") return mw(r.value);
+    if (t?.unit === "bcm/yr") return `${fmtValue("float", r.value)} bcm/yr`;
+    if (t?.unit === "bcm") return `${fmtValue("float", r.value)} bcm`;
     if (t?.unit === "employees") return `${int(r.value)} staff`;
     if (/tons/.test(t?.unit || "")) return `${count3(r.value)} t/yr`;
     if (/km/.test(t?.unit || "")) return `${count3(r.value)} km²`;

@@ -7,7 +7,7 @@
 // restricted ground 58 (hatching on hexes), ports & airports 65, forts 66, wonders 67 (above city tiles, under the fog),
 // name plates 68 (forts and wonders laid out together, clear of city banners and City View district plaques), trade
 // routes 85 (above resources, under state names). Everything is drawn into the cached static map; nothing animates.
-import { drawRoads, drawRail, drawPort, drawAirport, drawTradeRoutes, hitRoute, ROAD_MIN_RPX } from "../../render/art/improvements.js";
+import { drawRoads, drawRail, drawPipelines, hitPipeline, drawPort, drawAirport, drawTradeRoutes, hitRoute, ROAD_MIN_RPX } from "../../render/art/improvements.js";
 import { drawFort, drawRestricted, drawProtected, drawWonder, drawPlaque } from "../../render/art/sites.js";
 import { visibleSites, siteSize, hitSites } from "./model.js";
 import { esc } from "../../format.js";
@@ -57,6 +57,24 @@ export function makeLayers(model, on, { tips = {}, app = null } = {}) {
     draw(ctx, vp, w, o) {
       ctx.globalAlpha = lensAlpha(o);
       drawRail(ctx, m.net, vp, o);
+    },
+  };
+  const pipelines = {
+    id: "pipelines", z: 56.5, minRpx: 4,
+    visible: () => !!on.pipelines && !!m.pipelines,
+    sig: ver,
+    draw(ctx, vp, w, o) {
+      ctx.globalAlpha = o.lens ? 0.65 : 1;
+      drawPipelines(ctx, m.pipelines, vp, o);
+    },
+    hit(x, y, Rpx) {
+      return hitPipeline(m.pipelines, x, y, Rpx, Rpx / grid().R);
+    },
+    tooltip(it) {
+      if (it.kind === "pipeline") return tips.pipeline?.(it.data, m) ?? null;
+      if (it.kind === "compressor") return tips.compressor?.(it.data, m) ?? null;
+      if (it.kind === "gas_border") return tips.gas_border?.(it.data, m) ?? null;
+      return null;
     },
   };
   const protectedLand = {
@@ -221,5 +239,5 @@ export function makeLayers(model, on, { tips = {}, app = null } = {}) {
     o.world();
   }
 
-  return [roads, rail, protectedLand, restricted, hubs, forts, wonders, plates, trade];
+  return [roads, rail, pipelines, protectedLand, restricted, hubs, forts, wonders, plates, trade];
 }

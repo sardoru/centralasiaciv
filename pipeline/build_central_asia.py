@@ -68,6 +68,7 @@ from .core.store import atomic_write_text
 
 RAW_DIR = RAW / "central_asia"
 OUT_DIR = WEB / "data" / "ca5"
+UZ_GAS_PATH = Path(__file__).resolve().parent / "uz_gas_data.json"
 
 RADIUS = 25.0
 MARGIN = 220.0
@@ -917,11 +918,14 @@ def build() -> None:
     write_json(OUT_DIR / "nation.json", nation_doc)
 
     # ------------------------------------------------------------------ 4. Resources (WRI Power Plants + Mines & Oil/Gas)
-    print("4/10 Building resources.json (WRI Power Plants + Central Asian mines & hydrocarbon fields)...")
+    print("4/10 Building resources.json (WRI Power Plants + Mines + Deduplicated Uzbekistan Gas System)...")
+    uz_gas = json.loads(UZ_GAS_PATH.read_text(encoding="utf-8")) if UZ_GAS_PATH.exists() else None
+    superseded_wri_uz = set(uz_gas["audit"]["superseded_wri_uz_plants"]) if uz_gas else set()
+
     res_types = [
         {"id": "hydro", "name": "Hydroelectric dam", "category": "energy", "emoji": "💧", "icon": "r-hydro", "color": "#3c9ee7", "unit": "MW", "source": "wri_plants", "description": "Hydroelectric generating stations ≥ 25 MW (WRI Global Power Plant Database + Rogun & Naryn cascade)."},
-        {"id": "gas_plant", "name": "Natural gas plant", "category": "energy", "emoji": "🔥", "icon": "r-gas_plant", "color": "#e59838", "unit": "MW", "source": "wri_plants", "description": "Gas-fired & combined-cycle thermal power plants ≥ 25 MW."},
-        {"id": "coal_plant", "name": "Coal power plant", "category": "energy", "emoji": "🏭", "icon": "r-coal_plant", "color": "#7b8089", "unit": "MW", "source": "wri_plants", "description": "Coal-fired power stations ≥ 25 MW (including Ekibastuz GRES-1 & GRES-2)."},
+        {"id": "gas_plant", "name": "Natural gas plant", "category": "energy", "emoji": "🔥", "icon": "r-gas_plant", "color": "#e59838", "unit": "MW", "source": "uz_gas_system", "description": "Gas-fired & combined-cycle thermal power plants ≥ 25 MW (WRI + deduplicated 2026 GEM/Uzbekistan fleet)."},
+        {"id": "coal_plant", "name": "Coal power plant", "category": "energy", "emoji": "🏭", "icon": "r-coal_plant", "color": "#7b8089", "unit": "MW", "source": "wri_plants", "description": "Coal-fired power stations ≥ 25 MW (including Ekibastuz GRES-1/2 and Angren/Novo-Angren)."},
         {"id": "solar", "name": "Solar park", "category": "energy", "emoji": "☀️", "icon": "r-solar", "color": "#f4c542", "unit": "MW", "source": "wri_plants", "description": "Utility-scale solar PV parks ≥ 25 MW across Uzbekistan & Kazakhstan."},
         {"id": "wind", "name": "Wind farm", "category": "energy", "emoji": "🌬️", "icon": "r-wind", "color": "#72c9d8", "unit": "MW", "source": "wri_plants", "description": "Utility-scale desert & steppe wind farms ≥ 25 MW."},
         {"id": "oil_plant", "name": "Oil thermal plant", "category": "energy", "emoji": "🛢️", "icon": "r-oil", "color": "#8c6d53", "unit": "MW", "source": "wri_plants", "description": "Oil-fired thermal power stations ≥ 25 MW."},
@@ -934,7 +938,9 @@ def build() -> None:
         {"id": "lead_zinc", "name": "Polymetallic mine", "category": "mineral", "emoji": "🪨", "icon": "r-lead_zinc", "color": "#89a3b8", "unit": "kt / yr", "source": "usgs_minerals", "description": "Zinc, lead, antimony & polymetallic mining centers (Altai Ridder & Anzob)."},
         {"id": "rare_earths", "name": "Industrial minerals", "category": "mineral", "emoji": "💎", "icon": "r-rare_earths", "color": "#c98be0", "unit": "kt / yr", "source": "usgs_minerals", "description": "Strategic evaporite and industrial mineral basins (Karabogazgol)."},
         {"id": "oil", "name": "Oil field", "category": "energy", "emoji": "🛢️", "icon": "r-oil", "color": "#554433", "unit": "km² basin", "source": "usgs_minerals", "description": "Supergiant & major crude oil fields (Tengiz, Kashagan, Uzen, Cheleken)."},
-        {"id": "gas", "name": "Natural gas field", "category": "energy", "emoji": "🔥", "icon": "r-gas", "color": "#d48a46", "unit": "km² basin", "source": "usgs_minerals", "description": "Supergiant natural gas basins (Galkynysh, Karachaganak, Shurtan, Gazli, Surgil)."},
+        {"id": "gas", "name": "Natural gas field", "category": "energy", "emoji": "🔥", "icon": "r-gas", "color": "#d48a46", "unit": "bcm/yr", "source": "uz_gas_system", "description": "Supergiant regional fields (Galkynysh, Karachaganak) plus 38 mapped Uzbekistan gas fields with output & depletion (Shurtan, Kandym, Gazli, Surgil, Zevardy, Southwest Gissar)."},
+        {"id": "gas_processing", "name": "Gas processing & GTL", "category": "energy", "emoji": "🏭", "icon": "r-gas_processing", "color": "#c96f32", "unit": "bcm/yr", "source": "uz_gas_system", "description": "Gas processing plants (Mubarek, Shurtan, Kandym, Gazli, Dzharkuduk), Uzbekistan GTL, gas-chemical complexes & major ammonia feedstock consumers."},
+        {"id": "gas_storage", "name": "Underground gas storage", "category": "energy", "emoji": "🗄️", "icon": "r-gas_storage", "color": "#459ab3", "unit": "bcm", "source": "uz_gas_system", "description": "Underground natural gas storage (UGS) facilities: Gazli (4.5 bcm), Khodjaabad (0.9 bcm), Northern Sokh (1.3 bcm, idle) & planned Korabayir (1.5 bcm)."},
     ]
     fuel_map = {"Hydro": "hydro", "Gas": "gas_plant", "Coal": "coal_plant", "Solar": "solar", "Wind": "wind", "Oil": "oil_plant"}
 
@@ -946,7 +952,7 @@ def build() -> None:
                 cell_to_city[fc] = c["id"]
 
     res_items = []
-    # Load WRI plants in Central Asia (>= 25 MW)
+    # Load WRI plants in Central Asia (>= 25 MW), skipping UZ thermal plants superseded by deduplicated 2026 data
     with open(RAW_DIR / "wri_power_plants.csv", encoding="utf-8") as f:
         for row in csv.DictReader(f):
             iso3 = row["country"]
@@ -959,16 +965,21 @@ def build() -> None:
             if not rtype:
                 continue
             abbr = ISO3_TO_ISO2[iso3]
+            if abbr == "UZ" and row["name"] in superseded_wri_uz:
+                continue
             at = place_point(float(row["longitude"]), float(row["latitude"]), abbr)
             if not at:
                 continue
             owner_txt = row.get("owner") or "National grid"
+            detail_txt = f"{round(cap):,} MW {row['primary_fuel'].lower()} plant ({owner_txt})"
+            if abbr == "UZ" and row["name"] == "Novo-Angren power station":
+                detail_txt = "2,100 MW dual-fuel lignite & natural gas plant (4,855 GWh in 2024; Thermal Power Stations JSC)"
             res_items.append({
                 "type": rtype,
                 "name": row["name"],
                 "x": at["x"], "y": at["y"], "cell": at["cell"],
                 "value": round(cap),
-                "detail": f"{round(cap):,} MW {row['primary_fuel'].lower()} plant ({owner_txt})",
+                "detail": detail_txt,
                 "state": abbr,
                 "cbsa": cell_to_city.get(at["cell"]),
             })
@@ -985,16 +996,61 @@ def build() -> None:
             "state": abbr, "cbsa": cell_to_city.get(at["cell"]),
         })
 
+    # Add deduplicated Uzbekistan gas power stations, gas fields, processing/GTL/fertilizer plants & UGS
+    if uz_gas:
+        for p in uz_gas["power_plants"]:
+            at = place_point(p["lon"], p["lat"], "UZ")
+            if not at:
+                continue
+            res_items.append({
+                "type": "gas_plant", "name": p["name"],
+                "x": at["x"], "y": at["y"], "cell": at["cell"],
+                "value": int(p["mw"]), "detail": p["detail"],
+                "state": "UZ", "cbsa": cell_to_city.get(at["cell"]),
+            })
+        for gf in uz_gas["fields"]:
+            at = place_point(gf["lon"], gf["lat"], "UZ")
+            if not at:
+                continue
+            res_items.append({
+                "type": "gas", "name": gf["name"],
+                "x": at["x"], "y": at["y"], "cell": at["cell"],
+                "value": gf["prod_bcm"], "detail": gf["detail"],
+                "state": "UZ", "cbsa": cell_to_city.get(at["cell"]),
+            })
+        for pp in uz_gas["processing_plants"]:
+            at = place_point(pp["lon"], pp["lat"], "UZ")
+            if not at:
+                continue
+            res_items.append({
+                "type": "gas_processing", "name": pp["name"],
+                "x": at["x"], "y": at["y"], "cell": at["cell"],
+                "value": pp["cap_bcm"], "detail": pp["detail"],
+                "state": "UZ", "cbsa": cell_to_city.get(at["cell"]),
+            })
+        for st in uz_gas["storage"]:
+            at = place_point(st["lon"], st["lat"], "UZ")
+            if not at:
+                continue
+            res_items.append({
+                "type": "gas_storage", "name": st["name"],
+                "x": at["x"], "y": at["y"], "cell": at["cell"],
+                "value": st["working_bcm"], "detail": st["detail"],
+                "state": "UZ", "cbsa": cell_to_city.get(at["cell"]),
+            })
+
     # Resource summaries & state energy totals
     mw_type_ids = [t["id"] for t in res_types if t["unit"] == "MW"]
-    non_additive = {"oil", "gas"}
+    non_additive = {"oil"}
     nat_sum = {}
     for t in res_types:
         tid = t["id"]
         matching = [it for it in res_items if it["type"] == tid]
+        vals = [it["value"] for it in matching if it["value"] is not None]
+        tot_v = None if (tid in non_additive or not vals) else (round(sum(vals), 1) if t["unit"] in ("bcm/yr", "bcm") else round(sum(vals)))
         nat_sum[tid] = {
             "count": len(matching),
-            "value": None if tid in non_additive else round(sum(it["value"] for it in matching if it["value"] is not None)),
+            "value": tot_v,
             "unit": t["unit"],
         }
     st_sum = {}
@@ -1005,9 +1061,11 @@ def build() -> None:
             tid = t["id"]
             matching = [it for it in res_items if it["state"] == abbr and it["type"] == tid]
             if matching:
+                vals = [it["value"] for it in matching if it["value"] is not None]
+                tot_v = None if (tid in non_additive or not vals) else (round(sum(vals), 1) if t["unit"] in ("bcm/yr", "bcm") else round(sum(vals)))
                 sdict[tid] = {
                     "count": len(matching),
-                    "value": None if tid in non_additive else round(sum(it["value"] for it in matching if it["value"] is not None)),
+                    "value": tot_v,
                     "unit": t["unit"],
                 }
         st_sum[abbr] = sdict
@@ -1019,14 +1077,14 @@ def build() -> None:
             "total": sum(by_t.values()),
             "by_type": by_t,
             "sites": sites_t,
-            "note": "Mapped power plants ≥ 25 MW (WRI Global Power Plant Database + major commissioned projects).",
+            "note": "Mapped power plants ≥ 25 MW (WRI Global Power Plant Database + deduplicated 2026 Uzbekistan gas fleet & commissioned renewables).",
         }
 
     write_json(OUT_DIR / "resources.json", {
         "types": res_types,
         "items": res_items,
         "summary": {
-            "note": "Mapped generating stations ≥ 25 MW plus flagship mineral mines and oil/gas basins across all five Central Asian republics.",
+            "note": "Mapped generating stations ≥ 25 MW, flagship mineral mines, oil/gas fields, gas processing/GTL complexes & underground gas storage across Central Asia.",
             "national": nat_sum,
             "states": st_sum,
         },
@@ -1334,6 +1392,51 @@ def build() -> None:
             })
     airports_out.sort(key=lambda a: -(a["enplanements"] or 0))
 
+    # Project deduplicated Uzbekistan gas pipelines, compressor stations & cross-border metering points
+    pipelines_out = []
+    compressors_out = []
+    gas_borders_out = []
+    if uz_gas:
+        for pl in uz_gas["pipelines"]:
+            proj_pts = [lonlat_to_map(pt[0], pt[1]) for pt in pl.get("pts", [])]
+            clipped = clip_polyline(proj_pts, width_km, height_km)
+            for seg_i, seg in enumerate(clipped):
+                if len(seg) < 2:
+                    continue
+                flat = [round(v, 1) for p in seg for v in p]
+                pipelines_out.append({
+                    "id": pl["id"] if seg_i == 0 else f"{pl['id']}-{seg_i}",
+                    "name": pl["name"],
+                    "short": pl["short"],
+                    "sys": pl["sys"],
+                    "status": pl["status"],
+                    "reversed": pl["reversed"],
+                    "cap_bcm": pl["cap_bcm"],
+                    "flow_bcm": pl["flow_bcm"],
+                    "flow_year": pl["flow_year"],
+                    "dia": pl["dia"],
+                    "detail": pl["detail"],
+                    "pts": flat,
+                })
+        for cs in uz_gas["compressors"]:
+            x, y = lonlat_to_map(cs["lon"], cs["lat"])
+            at = place_point(cs["lon"], cs["lat"], "UZ")
+            compressors_out.append({
+                "id": cs["id"], "name": cs["name"], "operator": cs["operator"],
+                "tag": cs["tag"], "val": cs["val"], "detail": cs["detail"],
+                "x": round(x, 1), "y": round(y, 1), "cell": at["cell"] if at else -1,
+                "state": "UZ",
+            })
+        for gb in uz_gas["borders"]:
+            x, y = lonlat_to_map(gb["lon"], gb["lat"])
+            at = place_point(gb["lon"], gb["lat"], None)
+            gas_borders_out.append({
+                "id": gb["id"], "name": gb["name"], "short": gb["short"],
+                "val": gb["val"], "detail": gb["detail"],
+                "x": round(x, 1), "y": round(y, 1), "cell": at["cell"] if at else -1,
+                "state": at["state"] if at else "UZ",
+            })
+
     infra_doc = {
         "version": 1,
         "vintage": {
@@ -1341,21 +1444,34 @@ def build() -> None:
             "rail": "Natural Earth v5.1.2 (1:10m)",
             "ports": "Caspian Sea & Middle Corridor port throughput, 2024",
             "airports": "Central Asian civil aviation hubs, 2025 (OurAirports positions)",
+            "pipelines": "Uzbekistan Gas System (OSM / GEM / Uztransgaz / Uzbekneftegaz, Nov 2026)",
         },
-        "sources": ["natural_earth", "ourairports", "ca_transport"],
+        "sources": ["natural_earth", "ourairports", "ca_transport", "uz_gas_system"],
         "rules": {
             "roads": "Major Silk Road highways & trunk corridors from Natural Earth 1:10m rasterized to adjacent hex edges.",
             "rail": "Main & secondary rail lines (Trans-Caspian, Turksib, Afrosiyob HSR, China–Europe rail) from Natural Earth 1:10m.",
             "ports": "Principal Caspian Sea seaports (Aktau, Kuryk, Turkmenbashi, Bautino), Middle Corridor dry ports (Khorgos, Dostyk) & Amu Darya river port (Termez).",
             "airports": "Commercial international & regional airports across the five republics, placed with OurAirports coordinates.",
+            "pipelines": "26 deduplicated Uzbekistan trunk & cross-border gas pipeline corridors (Central Asia–China A/B/C & planned D, reverse-flow Central Asia–Center 4/5, Bukhara–Ural, BGR-TBA & domestic trunks), 19 compressor stations & 8 border metering points.",
         },
         "road_classes": [{"id": "interstate", "name": "International corridor"}, {"id": "major", "name": "Major highway"}],
         "rail_tiers": [{"id": "main", "name": "Main rail trunk"}, {"id": "secondary", "name": "Secondary line"}],
         "hubs": {"L": "Large hub", "M": "Medium hub", "S": "Small hub", "N": "Regional primary"},
+        "pipeline_systems": [
+            {"id": "china", "name": "Central Asia–China (Lines A/B/C & planned D)"},
+            {"id": "cac", "name": "Central Asia–Center (Russian reverse-flow & Turkmen branches)"},
+            {"id": "bu", "name": "Bukhara–Ural"},
+            {"id": "dom", "name": "Uztransgaz domestic trunk"},
+            {"id": "exp", "name": "Regional cross-border export / transit"},
+        ],
         "roads": road_links,
         "rail": rail_links,
         "ports": ports_out,
         "airports": airports_out,
+        "pipelines": pipelines_out,
+        "compressors": compressors_out,
+        "gas_borders": gas_borders_out,
+        "gas_summary": uz_gas["national_summary"] if uz_gas else None,
     }
     write_json(OUT_DIR / "infrastructure.json", infra_doc)
 
@@ -2020,8 +2136,11 @@ def build() -> None:
          "description": "Sub-national oblast/viloyat & city demographics, household income, GRP, workforce structure and higher education calibrated to World Bank 2025 totals.",
          "used_for": ["48 province profiles", "76 cities, citizens & districts"], "vintage": "2024–2025", "files": []},
         {"id": "usgs_minerals", "title": "Central Asia Strategic Minerals & Hydrocarbons", "publisher": "USGS / National Geological Surveys", "homepage": "https://www.usgs.gov/centers/national-minerals-information-center", "license": "Public domain",
-         "description": "Flagship gold (Muruntau, Kumtor), uranium (Kazatomprom Chu-Sarysu, Uchkuduk), copper (Almalyk, Aktogay, Bozshakol), coal (Bogatyr, Angren), iron, chromite and supergiant oil & gas basins (Tengiz, Kashagan, Galkynysh, Shurtan).",
-         "used_for": ["Mine & oil/gas resource markers"], "vintage": "2024–2025", "files": []},
+         "description": "Flagship gold (Muruntau, Kumtor), uranium (Kazatomprom Chu-Sarysu, Uchkuduk), copper (Almalyk, Aktogay, Bozshakol), coal (Bogatyr, Angren), iron, chromite and supergiant oil & gas basins (Tengiz, Kashagan, Galkynysh, Karachaganak).",
+         "used_for": ["Mine & regional oil/gas markers"], "vintage": "2024–2025", "files": []},
+        {"id": "uz_gas_system", "title": "Uzbekistan Gas System (Gas Map & Gas Atlas, Deduplicated)", "publisher": "Uzbekneftegaz / Uztransgaz / GEM / OpenStreetMap / Energy Ministry", "homepage": "https://github.com/sardoru/uzbekistan-gas-map", "license": "Public / CC BY 4.0 / ODbL",
+         "description": "Deduplicated synthesis of uzbekistan-gas-map and uzbekistan-gas-atlas (Nov 2026): 38 geolocated Uzbekistan gas fields (output & depletion), 18 gas power stations, 12 gas processing/GTL/gas-chemical & fertilizer plants, 4 underground gas storage reservoirs, 26 trunk & cross-border pipeline corridors (13,250 km network; 42.3 bcm 2025 output; 6.48 bcm Russian reverse-flow import), 19 compressor stations and 8 cross-border metering points.",
+         "used_for": ["Gas fields, processing/GTL & UGS markers", "Uzbekistan 2026 gas power fleet", "Gas pipelines map layer"], "vintage": "Nov 2026", "files": []},
         {"id": "unesco_wonders", "title": "UNESCO World Heritage & National Parks", "publisher": "UNESCO World Heritage Centre", "homepage": "https://whc.unesco.org/", "license": "Public reference",
          "description": "Silk Road monuments (Registan, Bukhara, Itchan Kala, Yasawi, Merv, Kunya-Urgench, Sulaiman-Too, Sarazm), Baikonur Cosmodrome, national parks & leading research universities.",
          "used_for": ["Wonders layer & Culture advisor"], "vintage": "2024", "files": []},
@@ -2080,7 +2199,7 @@ def build() -> None:
                 {"id": "water", "label": "Hydro", "types": ["hydro"]},
                 {"id": "renew", "label": "Wind & solar", "types": ["solar", "wind"]},
                 {"id": "mines", "label": "Mines", "types": ["gold", "uranium", "copper", "coal_mine", "iron", "molybdenum", "lead_zinc", "rare_earths"]},
-                {"id": "fields", "label": "Oil & gas", "types": ["oil", "gas"]},
+                {"id": "fields", "label": "Oil & gas", "types": ["oil", "gas", "gas_processing", "gas_storage"]},
             ],
         },
         "sources": {
@@ -2120,25 +2239,26 @@ def build() -> None:
         ),
         "almanac.regions": "<p>Click any land hex to inspect its republic (Uzbekistan, Kazakhstan, Kyrgyzstan, Tajikistan or Turkmenistan). National population, GDP, growth and unemployment come from World Bank WDI 2025; sub-national lenses map all 48 provinces (viloyats, oblystar, oblasts and welayats).</p>",
         "almanac.lenses_intro": "<p>Sixteen lenses color all 48 Central Asian provinces and hexes by population density, 2021–25 growth, median age, household income, GDP per capita, poverty, homeownership, degrees, internet access, commute, faith, natural hazards and NASA MODIS land cover.</p>",
-        "almanac.resources_intro": "<p>Resource icons show power plants ≥ 25 MW (WRI Global Power Plant Database + newly commissioned solar, wind & hydro projects) alongside flagship mines (Muruntau gold, Almalyk & Aktogay copper, Chu-Sarysu & Uchkuduk uranium, Bogatyr coal) and supergiant oil & gas basins (Tengiz, Kashagan, Galkynysh, Shurtan).</p>",
+        "almanac.resources_intro": "<p>Resource icons show power plants ≥ 25 MW (WRI Global Power Plant Database + deduplicated 2026 Uzbekistan gas power fleet &amp; commissioned solar/wind/hydro projects), flagship mines (Muruntau gold, Almalyk &amp; Aktogay copper, Chu-Sarysu &amp; Uchkuduk uranium, Bogatyr coal), supergiant regional hydrocarbons (Tengiz, Kashagan, Galkynysh, Karachaganak), and Uzbekistan's full gas system (38 gas fields, 12 processing/GTL/fertilizer plants &amp; 4 underground gas storage reservoirs).</p>",
         "almanac.beyond_borders": "Neighboring Eurasia (Russia, China, Afghanistan, Iran, Azerbaijan & Mongolia) is shaded for geographic context.",
-        "advisor.council.note": "All 10 Advisors slice real public data across Uzbekistan, Kazakhstan, Kyrgyzstan, Tajikistan & Turkmenistan: World Bank WDI 2025, Natural Earth, NOAA ETOPO1, NASA MODIS, WRI Power Plants, OurAirports, UNESCO and national statistical yearbooks.",
+        "advisor.council.note": "All 10 Advisors slice real public data across Uzbekistan, Kazakhstan, Kyrgyzstan, Tajikistan & Turkmenistan: World Bank WDI 2025, Natural Earth, NOAA ETOPO1, NASA MODIS, WRI Power Plants, Global Energy Monitor, Uzbekistan Gas Map & Atlas (2026), OurAirports, UNESCO and national statistical yearbooks.",
         "advisor.commerce.blurb": "Middle Corridor & Silk Road freight corridors, gas pipelines, Caspian & dry ports, and major airports.",
         "advisor.commerce.callout": "Major inter-regional freight and pipeline corridors ({year} estimates in USD), plus Caspian Sea seaports, Khorgos/Dostyk dry ports and 30+ commercial airports. Regional imports {imports} and exports {exports}.",
         "advisor.commerce.ports_what": "Caspian seaports & Silk Road dry ports (tonnes)",
         "advisor.commerce.cargo_note": "Annual air cargo handled in metric tonnes.",
-        "advisor.culture.blurb": "36 Silk Road landmarks, Pamir/Tian Shan parks & universities, faith traditions, and Central Asian natural disasters.",
+        "advisor.culture.blurb": "38 Silk Road landmarks, Pamir/Tian Shan parks & universities, faith traditions, and Central Asian natural disasters.",
         "advisor.culture.disasters_kicker": "EM-DAT / UNDRR 1980–2025",
         "advisor.culture.faith_kicker": "Regional composition",
         "advisor.culture.faith_regions": "Republics by religiously affiliated residents, per 100 ≈",
         "advisor.culture.park_visits_sub": "mapped national parks & reserves, {year}",
         "advisor.energy.mines_sub": "flagship gold, uranium, copper, coal & iron sites",
-        "advisor.energy.oilgas_label": "Oil & gas basins",
-        "advisor.energy.oilgas_sub": "supergiant & major fields",
+        "advisor.energy.oilgas_label": "Oil & gas",
+        "advisor.energy.oilgas_sub": "fields, processing/GTL & UGS",
         "advisor.military.blurb": "Armed forces, defense spending, major bases, Caspian naval commands, and Baikonur / test ranges.",
         "advisor.explorer.region_example": "e.g. UZ or KZ",
         "layers.toggle.roads": "Highways",
         "layers.toggle.rail": "Railroads",
+        "layers.toggle.pipelines": "Uzbekistan trunk & cross-border gas pipelines, compressor stations & border metering points (2026)",
         "layers.toggle.hubs": "Ports & airports",
         "layers.toggle.wonders": "Wonders",
         "layers.toggle.trade": "Trade routes",
@@ -2151,7 +2271,7 @@ def build() -> None:
     # ------------------------------------------------------------------ Self-check summary
     total_bytes = sum(p.stat().st_size for p in OUT_DIR.glob("*.json"))
     print(f"=== Done! Built {len(list(OUT_DIR.glob('*.json')))} files in {OUT_DIR} ({total_bytes / 1e6:.2f} MB) ===")
-    print(f"    5 Republics | {len(admin1_records)} Provinces | {len(cities_out)} Cities | {len(res_items)} Resources | {len(wonders_out)} Wonders | {len(ports_out)} Ports | {len(airports_out)} Airports | {len(routes_out)} Trade Routes | {len(mil_insts)} Bases")
+    print(f"    5 Republics | {len(admin1_records)} Provinces | {len(cities_out)} Cities | {len(res_items)} Resources | {len(pipelines_out)} Pipelines | {len(compressors_out)} Compressors | {len(wonders_out)} Wonders | {len(ports_out)} Ports | {len(airports_out)} Airports | {len(routes_out)} Trade Routes | {len(mil_insts)} Bases")
 
 
 if __name__ == "__main__":

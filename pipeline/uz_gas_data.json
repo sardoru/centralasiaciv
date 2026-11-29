@@ -1,0 +1,3094 @@
+{
+  "audit": {
+    "as_of": "2026-11",
+    "upstream_repos": [
+      "https://github.com/sardoru/uzbekistan-gas-map",
+      "https://github.com/sardoru/uzbekistan-gas-atlas"
+    ],
+    "counts": {
+      "gas_fields": 38,
+      "gas_power_plants": 18,
+      "gas_processing_and_fertilizer": 12,
+      "underground_gas_storage": 4,
+      "pipelines": 26,
+      "compressor_stations": 19,
+      "border_crossings": 8
+    },
+    "dedup_notes": {
+      "fields": "Merged 38 geolocated gas-atlas fields with 38 matching gas-map records (100% of geolocated gas-map fields matched); replaces 3 coarse UZ gas buckets in CentralAsiaCiv.",
+      "power_plants": "Merged 18 individual GEM/surveyed gas power stations from gas-map with 10 hub profiles from gas-atlas; supersedes 6 outdated 2018 WRI UZ thermal stations and 2 legacy EXTRA_RESOURCES entries.",
+      "processing_and_fertilizer": "Merged 9 gas-atlas processing/GTL/GCC plants + 3 fertilizer complexes with 11 matching gas-map plant records; M-25 GCC consolidated onto M-25 field (same Boysun site).",
+      "storage": "Exact 4-for-4 deduplication of Gazli, Khodjaabad, Northern Sokh, and Korabayir/Qorabayir UGS.",
+      "pipelines": "Consolidated 54 gas-map individual pipeline strings + 24 gas-atlas corridors into 26 canonical non-overlapping corridors.",
+      "compressors": "Merged 19 gas-atlas trunk compressor stations with 12 geolocated gas-map compressor records (East Berdakh field booster folded into East Berdakh field).",
+      "borders": "Exact 8-for-8 deduplication of cross-border gas metering points."
+    },
+    "superseded_wri_uz_plants": [
+      "Syrdarya",
+      "Talimardjan",
+      "Navoi",
+      "Tashkent",
+      "Takhiatash",
+      "Fergana"
+    ]
+  },
+  "national_summary": {
+    "as_of": "Fields, trunk pipelines, compression and storage, compiled from public sources in November 2026. Every figure carries its own year.",
+    "kpi": [
+      {
+        "v": "42.3",
+        "u": "bcm",
+        "l": "Gas produced in 2025, down from 61.6 in 2018"
+      },
+      {
+        "v": "−16.4",
+        "u": "%",
+        "l": "Output in Jan–Sep 2026 against a year earlier"
+      },
+      {
+        "v": "6.48",
+        "u": "bcm",
+        "l": "Russian gas imported in 2025"
+      },
+      {
+        "v": "13,250",
+        "u": "km",
+        "l": "Trunk pipelines; 60% are over 30 years old"
+      },
+      {
+        "v": "7.6",
+        "u": "%",
+        "l": "Gas lost in the network, first half of 2026"
+      }
+    ],
+    "balance": [
+      {
+        "y": 2018,
+        "prod": 61.6,
+        "exp": 13
+      },
+      {
+        "y": 2019,
+        "prod": 60.7,
+        "exp": 12.2
+      },
+      {
+        "y": 2020,
+        "prod": 49.8,
+        "exp": 3.8
+      },
+      {
+        "y": 2021,
+        "prod": 53.8
+      },
+      {
+        "y": 2022,
+        "prod": 51.7,
+        "cons": 51.7,
+        "imp": 3.2,
+        "exp": 4.2
+      },
+      {
+        "y": 2023,
+        "prod": 46.7,
+        "cons": 50.5,
+        "imp": 7.2,
+        "exp": 2.6
+      },
+      {
+        "y": 2024,
+        "prod": 41.3,
+        "cons": 50.8,
+        "imp": 10,
+        "exp": 4.2
+      },
+      {
+        "y": 2025,
+        "prod": 42.3
+      },
+      {
+        "y": 2026,
+        "prod": 40.2,
+        "est": true
+      }
+    ]
+  },
+  "fields": [
+    {
+      "id": "f-gazli",
+      "name": "Gazli",
+      "lon": 63.46,
+      "lat": 40.13,
+      "coord_source": "atlas",
+      "status": "mature",
+      "prod_bcm": 3.99,
+      "depletion_pct": null,
+      "operator": "Uzbekneftegaz",
+      "region": "Bukhara",
+      "detail": "Uzbekneftegaz · Bukhara · 3.99 bcm/yr (2024, whole Gazli production unit) · mature",
+      "merged_from": [
+        "f-gazli",
+        "field-gazli"
+      ]
+    },
+    {
+      "id": "f-uchkyr",
+      "name": "Uchkyr",
+      "lon": 62.921,
+      "lat": 40.178,
+      "coord_source": "atlas",
+      "status": "mature",
+      "prod_bcm": null,
+      "depletion_pct": null,
+      "operator": "Uzbekneftegaz",
+      "region": "Bukhara",
+      "detail": "Uzbekneftegaz · Bukhara · Mature · Reserves: 13.2 / 13.2 / 13.2 bcm remaining at end-2023 (proved / with probable / with possible; DeG…",
+      "merged_from": [
+        "f-uchkyr",
+        "field-uchkyr"
+      ]
+    },
+    {
+      "id": "f-dayakhatyn",
+      "name": "Dayakhatyn",
+      "lon": 62.52,
+      "lat": 40.1,
+      "coord_source": "atlas",
+      "status": "producing",
+      "prod_bcm": null,
+      "depletion_pct": null,
+      "operator": "Uzbekneftegaz",
+      "region": "Bukhara",
+      "detail": "Uzbekneftegaz · Bukhara · Producing · Reserves: 15.5 / 18.1 / 20.2 bcm remaining at end-2023 (proved / with probable / with possible; DeG…",
+      "merged_from": [
+        "f-dayakhatyn"
+      ]
+    },
+    {
+      "id": "f-tailak",
+      "name": "Tailak",
+      "lon": 63.029,
+      "lat": 39.947,
+      "coord_source": "atlas",
+      "status": "producing",
+      "prod_bcm": 0.92,
+      "depletion_pct": null,
+      "operator": "Uzbekneftegaz",
+      "region": "Bukhara",
+      "detail": "Uzbekneftegaz · Bukhara · 0.92 bcm/yr (2020) · Reserves: 3.9 / 3.9 / 4.9 bcm remaining at end-2023 (proved / with probable / with possible; DeGoly…",
+      "merged_from": [
+        "f-tailak",
+        "field-taylyak"
+      ]
+    },
+    {
+      "id": "f-condor",
+      "name": "Kumli group (Condor fields)",
+      "lon": 63.85,
+      "lat": 39.5,
+      "coord_source": "atlas",
+      "status": "mature",
+      "prod_bcm": 0.6,
+      "depletion_pct": null,
+      "operator": "Uzbekneftegaz with Condor Energies",
+      "region": "Bukhara",
+      "detail": "Uzbekneftegaz with Condor Energies · Bukhara · 0.6 bcm/yr (2025 rate, converted from 10,000 boe/d) · mature · Reserves: 47.4 bcm (Uzbekneftegaz, category not stated)",
+      "merged_from": [
+        "f-condor",
+        "field-kumli"
+      ]
+    },
+    {
+      "id": "f-kandym",
+      "name": "Kandym group",
+      "lon": 63.52,
+      "lat": 39.57,
+      "coord_source": "atlas",
+      "status": "producing",
+      "prod_bcm": 6.7,
+      "depletion_pct": null,
+      "operator": "Lukoil",
+      "region": "Bukhara",
+      "detail": "Lukoil · Bukhara · 6.7 bcm/yr (average since start-up) · Reserves: 248.8 bcm approved by the State Reserves Committee, of which Kandym 172.3 bcm",
+      "merged_from": [
+        "f-kandym",
+        "field-kandym"
+      ]
+    },
+    {
+      "id": "f-kuvachi",
+      "name": "Kuvachi-Alat",
+      "lon": 63.607,
+      "lat": 39.362,
+      "coord_source": "atlas",
+      "status": "producing",
+      "prod_bcm": null,
+      "depletion_pct": null,
+      "operator": "Lukoil",
+      "region": "Bukhara",
+      "detail": "Lukoil · Bukhara · Producing",
+      "merged_from": [
+        "f-kuvachi",
+        "field-kuvachi-alat"
+      ]
+    },
+    {
+      "id": "f-khauzak",
+      "name": "Khauzak-Shady",
+      "lon": 64.151,
+      "lat": 39.183,
+      "coord_source": "atlas",
+      "status": "mature",
+      "prod_bcm": 2.0,
+      "depletion_pct": null,
+      "operator": "Lukoil",
+      "region": "Bukhara",
+      "detail": "Lukoil · Bukhara · 2 bcm/yr (our estimate from Lukoil totals) · mature · Reserves: 82 bcm",
+      "merged_from": [
+        "f-khauzak",
+        "field-khauzak",
+        "field-shady"
+      ]
+    },
+    {
+      "id": "f-nsr",
+      "name": "Karakul block (New Silk Road)",
+      "lon": 64.013,
+      "lat": 39.152,
+      "coord_source": "atlas",
+      "status": "producing",
+      "prod_bcm": 0.49,
+      "depletion_pct": 31.3,
+      "operator": "CNPC and Uzbekneftegaz",
+      "region": "Bukhara",
+      "detail": "CNPC and Uzbekneftegaz · Bukhara · 0.49 bcm/yr (2020) · 31.33% depleted",
+      "merged_from": [
+        "f-nsr",
+        "field-khodzhasayat"
+      ]
+    },
+    {
+      "id": "f-dengizkul",
+      "name": "Dengizkul",
+      "lon": 64.326,
+      "lat": 39.068,
+      "coord_source": "atlas",
+      "status": "mature",
+      "prod_bcm": 0.98,
+      "depletion_pct": 76.0,
+      "operator": "Uzbekneftegaz",
+      "region": "Bukhara",
+      "detail": "Uzbekneftegaz · Bukhara · 0.98 bcm/yr (2024) · 76% depleted · Reserves: Original 160 bcm",
+      "merged_from": [
+        "f-dengizkul",
+        "field-dengizkul"
+      ]
+    },
+    {
+      "id": "f-kemachi",
+      "name": "Southern Kemachi",
+      "lon": 64.6666,
+      "lat": 39.2203,
+      "coord_source": "surveyed",
+      "status": "mature",
+      "prod_bcm": 0.88,
+      "depletion_pct": 72.0,
+      "operator": "Uzbekneftegaz",
+      "region": "Bukhara / Kashkadarya",
+      "detail": "Uzbekneftegaz · Bukhara / Kashkadarya · 0.88 bcm/yr (2024) · 72% depleted · Reserves: 2.5 / 4.7 / 5.9 bcm remaining at end-2023 (proved / with probable / with possible; DeGoly…",
+      "merged_from": [
+        "f-kemachi",
+        "field-south-kemachi"
+      ]
+    },
+    {
+      "id": "f-urtabulak",
+      "name": "Urtabulak",
+      "lon": 64.52,
+      "lat": 38.97,
+      "coord_source": "atlas",
+      "status": "mature",
+      "prod_bcm": 0.85,
+      "depletion_pct": 73.0,
+      "operator": "Uzbekneftegaz",
+      "region": "Kashkadarya",
+      "detail": "Uzbekneftegaz · Kashkadarya · 0.85 bcm/yr (2024) · 73% depleted · Reserves: 20.1 / 26.3 / 36.1 bcm remaining at end-2023 (proved / with probable / with possible; DeG…",
+      "merged_from": [
+        "f-urtabulak",
+        "field-urtabulak"
+      ]
+    },
+    {
+      "id": "f-samantepe",
+      "name": "Samantepe",
+      "lon": 64.35,
+      "lat": 38.95,
+      "coord_source": "atlas",
+      "status": "mature",
+      "prod_bcm": 1.14,
+      "depletion_pct": 62.0,
+      "operator": "Uzbekneftegaz",
+      "region": "Kashkadarya",
+      "detail": "Uzbekneftegaz · Kashkadarya · 1.14 bcm/yr (2024) · 62% depleted · Reserves: 14.3 / 16.9 / 17.6 bcm remaining at end-2023 (proved / with probable / with possible; DeG…",
+      "merged_from": [
+        "f-samantepe",
+        "field-samantepe"
+      ]
+    },
+    {
+      "id": "f-zevardy",
+      "name": "Zevardy",
+      "lon": 64.792,
+      "lat": 38.94,
+      "coord_source": "atlas",
+      "status": "mature",
+      "prod_bcm": 2.99,
+      "depletion_pct": 89.0,
+      "operator": "Uzbekneftegaz",
+      "region": "Kashkadarya",
+      "detail": "Uzbekneftegaz · Kashkadarya · 2.99 bcm/yr (2024) · 89% depleted · Reserves: Original about 305 bcm of gas and 18 Mt of condensate",
+      "merged_from": [
+        "f-zevardy",
+        "field-zevarda"
+      ]
+    },
+    {
+      "id": "f-alan",
+      "name": "Alan",
+      "lon": 64.9982,
+      "lat": 38.8214,
+      "coord_source": "surveyed",
+      "status": "mature",
+      "prod_bcm": 0.9,
+      "depletion_pct": 84.0,
+      "operator": "Uzbekneftegaz",
+      "region": "Kashkadarya",
+      "detail": "Uzbekneftegaz · Kashkadarya · 0.9 bcm/yr (2024) · 84% depleted · Reserves: Original 234.9 bcm of gas and 8.96 Mt of condensate",
+      "merged_from": [
+        "f-alan",
+        "field-alan"
+      ]
+    },
+    {
+      "id": "f-kokdumalak",
+      "name": "Kokdumalak",
+      "lon": 64.6525,
+      "lat": 38.8008,
+      "coord_source": "surveyed",
+      "status": "mature",
+      "prod_bcm": 0.52,
+      "depletion_pct": null,
+      "operator": "Uzbekneftegaz",
+      "region": "Kashkadarya",
+      "detail": "Uzbekneftegaz · Kashkadarya · 0.52 bcm/yr (2020, joint-venture gas only) · mature · Reserves: 0.31 / 0.90 / 1.46 bcm of gas remaining at end-2023, plus 127 kt of proved liquids",
+      "merged_from": [
+        "f-kokdumalak",
+        "field-kokdumalak"
+      ]
+    },
+    {
+      "id": "f-pamuk",
+      "name": "Pamuk",
+      "lon": 65.05,
+      "lat": 39.0,
+      "coord_source": "atlas",
+      "status": "mature",
+      "prod_bcm": 0.63,
+      "depletion_pct": 90.0,
+      "operator": "Uzbekneftegaz",
+      "region": "Kashkadarya",
+      "detail": "Uzbekneftegaz · Kashkadarya · 0.63 bcm/yr (2024) · 90% depleted · Reserves: South Pamuk only: 2.4 / 4.8 / 7.2 bcm remaining at end-2023 (proved / with probable / wit…",
+      "merged_from": [
+        "f-pamuk",
+        "field-pamuk"
+      ]
+    },
+    {
+      "id": "f-kultak",
+      "name": "Kultak",
+      "lon": 64.92,
+      "lat": 38.75,
+      "coord_source": "atlas",
+      "status": "producing",
+      "prod_bcm": null,
+      "depletion_pct": null,
+      "operator": "Uzbekneftegaz",
+      "region": "Kashkadarya",
+      "detail": "Uzbekneftegaz · Kashkadarya · Producing · Reserves: About 28 bcm originally (USGS, 1 tcf)",
+      "merged_from": [
+        "f-kultak",
+        "field-kultak"
+      ]
+    },
+    {
+      "id": "f-mubarek",
+      "name": "North and South Mubarek, Karim",
+      "lon": 65.3,
+      "lat": 39.14,
+      "coord_source": "atlas",
+      "status": "depleted",
+      "prod_bcm": null,
+      "depletion_pct": null,
+      "operator": "Uzbekneftegaz",
+      "region": "Kashkadarya",
+      "detail": "Uzbekneftegaz · Kashkadarya · Depleted · Reserves: North Mubarek 0 / 2.4 / 2.9 bcm; South Mubarek 0.6 / 1.3 / 1.4 bcm remaining at end-2023",
+      "merged_from": [
+        "f-mubarek",
+        "field-mubarek"
+      ]
+    },
+    {
+      "id": "f-shurtan",
+      "name": "Shurtan",
+      "lon": 65.7993,
+      "lat": 38.4595,
+      "coord_source": "surveyed",
+      "status": "mature",
+      "prod_bcm": 6.37,
+      "depletion_pct": 82.0,
+      "operator": "Uzbekneftegaz",
+      "region": "Kashkadarya",
+      "detail": "Uzbekneftegaz · Kashkadarya · 6.37 bcm/yr (2024) · 82% depleted · Reserves: Original 651 bcm",
+      "merged_from": [
+        "f-shurtan",
+        "field-shurtan"
+      ]
+    },
+    {
+      "id": "f-tandyrcha",
+      "name": "South Tandyrcha",
+      "lon": 66.13,
+      "lat": 38.35,
+      "coord_source": "atlas",
+      "status": "producing",
+      "prod_bcm": null,
+      "depletion_pct": null,
+      "operator": "Uzbekneftegaz",
+      "region": "Kashkadarya",
+      "detail": "Uzbekneftegaz · Kashkadarya · Producing · Reserves: 5.9 / 7.2 / 8.6 bcm remaining at end-2023 (proved / with probable / with possible; DeGoly…",
+      "merged_from": [
+        "f-tandyrcha",
+        "field-south-tandyrcha"
+      ]
+    },
+    {
+      "id": "f-gissarjv",
+      "name": "Northern Nishan, Kamashi, Beshkent, Shakarbulak",
+      "lon": 65.62,
+      "lat": 38.78,
+      "coord_source": "atlas",
+      "status": "producing",
+      "prod_bcm": 0.25,
+      "depletion_pct": null,
+      "operator": "Gissarneftegaz (Uzbekneftegaz 55%, GPD 45%)",
+      "region": "Kashkadarya",
+      "detail": "Gissarneftegaz (Uzbekneftegaz 55%, GPD 45%) · Kashkadarya · 0.25 bcm/yr (2020, Gissarneftegaz joint venture)",
+      "merged_from": [
+        "f-gissarjv",
+        "field-beshkent"
+      ]
+    },
+    {
+      "id": "f-karatepa",
+      "name": "Yangi Karatepa",
+      "lon": 65.79,
+      "lat": 38.77,
+      "coord_source": "atlas",
+      "status": "producing",
+      "prod_bcm": null,
+      "depletion_pct": null,
+      "operator": "Saneg",
+      "region": "Kashkadarya",
+      "detail": "Saneg · Kashkadarya · Producing",
+      "merged_from": [
+        "f-karatepa",
+        "field-karatepa"
+      ]
+    },
+    {
+      "id": "f-epsilon",
+      "name": "Epsilon fields (Ayzavat and others)",
+      "lon": 66.351,
+      "lat": 38.826,
+      "coord_source": "atlas",
+      "status": "producing",
+      "prod_bcm": 0.4,
+      "depletion_pct": null,
+      "operator": "Epsilon Development",
+      "region": "Kashkadarya",
+      "detail": "Epsilon Development · Kashkadarya · 0.4 bcm/yr (2019 rate)",
+      "merged_from": [
+        "f-epsilon",
+        "field-ayzavat"
+      ]
+    },
+    {
+      "id": "f-gissar",
+      "name": "Southwest Gissar",
+      "lon": 66.3157,
+      "lat": 38.3491,
+      "coord_source": "surveyed",
+      "status": "producing",
+      "prod_bcm": 5.0,
+      "depletion_pct": null,
+      "operator": "Lukoil",
+      "region": "Kashkadarya",
+      "detail": "Lukoil · Kashkadarya · 5 bcm/yr (plateau since 2017) · Reserves: About 100 bcm of gas and 6 Mt of liquids",
+      "merged_from": [
+        "f-gissar",
+        "field-dzharkuduk-yangi-kyzylcha"
+      ]
+    },
+    {
+      "id": "f-gumbulak",
+      "name": "Gumbulak",
+      "lon": 66.412,
+      "lat": 38.464,
+      "coord_source": "atlas",
+      "status": "producing",
+      "prod_bcm": null,
+      "depletion_pct": null,
+      "operator": "Lukoil",
+      "region": "Kashkadarya",
+      "detail": "Lukoil · Kashkadarya · Producing",
+      "merged_from": [
+        "f-gumbulak",
+        "field-gumbulak"
+      ]
+    },
+    {
+      "id": "f-adamtash",
+      "name": "Adamtash",
+      "lon": 66.55,
+      "lat": 38.48,
+      "coord_source": "atlas",
+      "status": "producing",
+      "prod_bcm": null,
+      "depletion_pct": null,
+      "operator": "Lukoil",
+      "region": "Kashkadarya",
+      "detail": "Lukoil · Kashkadarya · Producing",
+      "merged_from": [
+        "f-adamtash",
+        "field-adamtash"
+      ]
+    },
+    {
+      "id": "f-m25",
+      "name": "M-25 (Mustaqillikning 25 yilligi)",
+      "lon": 67.153,
+      "lat": 38.2,
+      "coord_source": "atlas",
+      "status": "development",
+      "prod_bcm": null,
+      "depletion_pct": null,
+      "operator": "Surhan Gas Chemical",
+      "region": "Surkhandarya",
+      "detail": "Surhan Gas Chemical · Surkhandarya · Development · Reserves: About 150–170 bcm · Co-located M-25 gas-chemical complex (5 bcm/yr planned)",
+      "merged_from": [
+        "f-m25",
+        "field-m-25",
+        "plant-m25-gas-chemical-complex"
+      ]
+    },
+    {
+      "id": "f-surgil",
+      "name": "Surgil",
+      "lon": 58.697,
+      "lat": 44.037,
+      "coord_source": "atlas",
+      "status": "producing",
+      "prod_bcm": 3.0,
+      "depletion_pct": null,
+      "operator": "Uz-Kor Gas Chemical",
+      "region": "Karakalpakstan",
+      "detail": "Uz-Kor Gas Chemical · Karakalpakstan · 3 bcm/yr (recent rate; 2.61 bcm in 2020) · Reserves: 120–133 bcm (sources differ)",
+      "merged_from": [
+        "f-surgil",
+        "field-surgil"
+      ]
+    },
+    {
+      "id": "f-nberdakh",
+      "name": "Berdakh and North Berdakh",
+      "lon": 58.642,
+      "lat": 43.762,
+      "coord_source": "atlas",
+      "status": "producing",
+      "prod_bcm": 1.1,
+      "depletion_pct": null,
+      "operator": "Uzbekneftegaz",
+      "region": "Karakalpakstan",
+      "detail": "Uzbekneftegaz · Karakalpakstan · 1.1 bcm/yr (2026 forecast, North and East Berdakh) · Reserves: 32.1 / 50.9 / 55.7 bcm remaining at end-2023 (proved / with probable / with possible; DeG…",
+      "merged_from": [
+        "f-nberdakh",
+        "field-north-berdakh"
+      ]
+    },
+    {
+      "id": "f-eberdakh",
+      "name": "East Berdakh–Uchsay",
+      "lon": 58.853,
+      "lat": 43.823,
+      "coord_source": "atlas",
+      "status": "producing",
+      "prod_bcm": null,
+      "depletion_pct": null,
+      "operator": "Uzbekneftegaz",
+      "region": "Karakalpakstan",
+      "detail": "Uzbekneftegaz · Karakalpakstan · Producing · Reserves: East Berdakh 4.9 / 16.6 / 22.6 bcm; Lower East Berdakh 8.5 / 10.3 / 13.3 bcm remaining at…",
+      "merged_from": [
+        "f-eberdakh",
+        "field-east-berdakh",
+        "compressor-east-berdakh-bcs"
+      ]
+    },
+    {
+      "id": "f-urga",
+      "name": "Urga",
+      "lon": 58.4,
+      "lat": 43.77,
+      "coord_source": "atlas",
+      "status": "producing",
+      "prod_bcm": 1.31,
+      "depletion_pct": 25.3,
+      "operator": "Natural Gas-Stream",
+      "region": "Karakalpakstan",
+      "detail": "Natural Gas-Stream · Karakalpakstan · 1.31 bcm/yr (2020, joint venture with Akchalak and Chandyr) · 25.26% depleted · Reserves: 25.9 bcm recoverable (2011)",
+      "merged_from": [
+        "f-urga",
+        "field-urga"
+      ]
+    },
+    {
+      "id": "f-akchalak",
+      "name": "Akchalak group",
+      "lon": 58.15,
+      "lat": 43.33,
+      "coord_source": "atlas",
+      "status": "producing",
+      "prod_bcm": null,
+      "depletion_pct": 9.8,
+      "operator": "Natural Gas-Stream",
+      "region": "Karakalpakstan",
+      "detail": "Natural Gas-Stream · Karakalpakstan · Producing · 9.85% depleted",
+      "merged_from": [
+        "f-akchalak",
+        "field-akchalak"
+      ]
+    },
+    {
+      "id": "f-kuanysh",
+      "name": "Kuanysh, Tillali, Saykhun, Beskala",
+      "lon": 57.65,
+      "lat": 43.85,
+      "coord_source": "atlas",
+      "status": "development",
+      "prod_bcm": 0.044,
+      "depletion_pct": null,
+      "operator": "Uzbekneftegaz",
+      "region": "Karakalpakstan",
+      "detail": "Uzbekneftegaz · Karakalpakstan · 0.044 bcm/yr (2026 plan) · development · Reserves: Kuanysh 0.45 / 1.37 / 2.24; Tillali 10.3 / 17.2 / 19.3 (9.95 undeveloped); Saykhun 0.28 /…",
+      "merged_from": [
+        "f-kuanysh",
+        "field-kuanysh"
+      ]
+    },
+    {
+      "id": "f-muynak",
+      "name": "Muynak (2025 discovery)",
+      "lon": 59.02,
+      "lat": 43.77,
+      "coord_source": "atlas",
+      "status": "development",
+      "prod_bcm": 1.1,
+      "depletion_pct": null,
+      "operator": "Uzbekneftegaz",
+      "region": "Karakalpakstan",
+      "detail": "Uzbekneftegaz · Karakalpakstan · 1.1 bcm/yr (rate of the first two wells) · development",
+      "merged_from": [
+        "f-muynak",
+        "field-muynak"
+      ]
+    },
+    {
+      "id": "f-shege",
+      "name": "Shege",
+      "lon": 59.144,
+      "lat": 43.57,
+      "coord_source": "atlas",
+      "status": "exploration",
+      "prod_bcm": null,
+      "depletion_pct": null,
+      "operator": "Uzbekneftegaz",
+      "region": "Karakalpakstan",
+      "detail": "Uzbekneftegaz · Karakalpakstan · Exploration · Reserves: 0.75 / 2.25 / 2.87 bcm remaining at end-2023 (proved / with probable / with possible; DeG…",
+      "merged_from": [
+        "f-shege"
+      ]
+    },
+    {
+      "id": "f-dzhel",
+      "name": "Dzhel",
+      "lon": 58.8,
+      "lat": 43.599,
+      "coord_source": "atlas",
+      "status": "exploration",
+      "prod_bcm": null,
+      "depletion_pct": null,
+      "operator": "Not confirmed",
+      "region": "Karakalpakstan",
+      "detail": "Not confirmed · Karakalpakstan · Exploration",
+      "merged_from": [
+        "f-dzhel"
+      ]
+    },
+    {
+      "id": "f-shakhpakhty",
+      "name": "Shakhpakhty",
+      "lon": 56.405,
+      "lat": 42.665,
+      "coord_source": "atlas",
+      "status": "depleted",
+      "prod_bcm": 0.23,
+      "depletion_pct": null,
+      "operator": "No operator",
+      "region": "Karakalpakstan",
+      "detail": "No operator · Karakalpakstan · 0.23 bcm/yr (2020) · depleted · Reserves: 39.9 bcm originally; about 8 bcm remaining (undated)",
+      "merged_from": [
+        "f-shakhpakhty",
+        "field-shakhpakhty"
+      ]
+    }
+  ],
+  "power_plants": [
+    {
+      "id": "plant-power-sirdaryo",
+      "name": "Syrdarya Thermal Power Plant (Shirin)",
+      "lon": 69.0998,
+      "lat": 40.22962,
+      "mw": 3200,
+      "status": "operating",
+      "detail": "3,200 MW steam gas power plant (1972–81, Shirin); est. 3.5–4.4 bcm/yr gas demand (Thermal Power Stations JSC)",
+      "merged_from": [
+        "plant-power-sirdaryo",
+        "pw-syrdarya"
+      ]
+    },
+    {
+      "id": "plant-power-acwa-power-sirdaryo-i",
+      "name": "ACWA Power Sirdaryo I CCGT",
+      "lon": 69.11154,
+      "lat": 40.2377,
+      "mw": 1500,
+      "status": "operating",
+      "detail": "1,500 MW combined-cycle gas plant (ACWA Power 51% / Silk Road Fund 49%, online Dec 2024); est. 1.8 bcm/yr",
+      "merged_from": [
+        "plant-power-acwa-power-sirdaryo-i",
+        "pw-syrdarya"
+      ]
+    },
+    {
+      "id": "plant-power-sirdaryo-ii",
+      "name": "Syrdarya-2 CCGT (EDF / Nebras / Sojitz)",
+      "lon": 69.10543,
+      "lat": 40.24211,
+      "mw": 1573,
+      "status": "commissioning",
+      "detail": "1,573 MW combined-cycle gas plant (EDF, Nebras, Sojitz, Kyuden), Shirin; launched Aug 2026 (commissioning)",
+      "merged_from": [
+        "plant-power-sirdaryo-ii",
+        "pw-syrdarya"
+      ]
+    },
+    {
+      "id": "plant-power-talimarjan",
+      "name": "Talimarjan Thermal Power Plant",
+      "lon": 65.62977,
+      "lat": 38.48123,
+      "mw": 2765,
+      "status": "operating",
+      "detail": "2,765 MW gas power complex (800 MW steam + 1,965 MW CCGT; TAQA/Mubadala JV on CCGT units), Kashkadarya",
+      "merged_from": [
+        "plant-power-talimarjan",
+        "pw-talimarjan"
+      ]
+    },
+    {
+      "id": "plant-power-talimercan-combined-cycle",
+      "name": "Aksa Enerji Talimarjan CCPP",
+      "lon": 65.61674,
+      "lat": 38.46351,
+      "mw": 430,
+      "status": "operating",
+      "detail": "430 MW gas-engine power plant (Aksa Enerji), Kashkadarya; est. 0.65 bcm/yr gas demand",
+      "merged_from": [
+        "plant-power-talimercan-combined-cycle",
+        "pw-talimarjan"
+      ]
+    },
+    {
+      "id": "plant-power-navoi",
+      "name": "Navoi Thermal Power Plant",
+      "lon": 65.31191,
+      "lat": 40.15846,
+      "mw": 2151,
+      "status": "operating",
+      "detail": "2,151 MW gas CCGT & steam plant (650 MW CCGT-3 under construction); est. 1.9–2.2 bcm/yr gas demand",
+      "merged_from": [
+        "plant-power-navoi",
+        "pw-navoi"
+      ]
+    },
+    {
+      "id": "plant-power-tashkent",
+      "name": "Tashkent Thermal Power Plant (Kibray)",
+      "lon": 69.37022,
+      "lat": 41.3796,
+      "mw": 1860,
+      "status": "operating",
+      "detail": "1,860 MW gas steam & CCGT power station (Kibray, Tashkent); est. 1.6–2.0 bcm/yr gas demand",
+      "merged_from": [
+        "plant-power-tashkent",
+        "pw-tashkent"
+      ]
+    },
+    {
+      "id": "plant-power-tashkent-aksa",
+      "name": "Aksa Enerji Tashkent",
+      "lon": 69.3612,
+      "lat": 41.38302,
+      "mw": 470,
+      "status": "operating",
+      "detail": "470 MW gas-engine & CCGT power plant (Aksa Enerji), Tashkent region; est. 0.75 bcm/yr gas demand",
+      "merged_from": [
+        "plant-power-tashkent-aksa",
+        "pw-tashkent"
+      ]
+    },
+    {
+      "id": "plant-power-cengiz-enerji-tashkent",
+      "name": "Cengiz Enerji Tashkent CCGT",
+      "lon": 69.50341,
+      "lat": 41.44935,
+      "mw": 240,
+      "status": "operating",
+      "detail": "240 MW combined-cycle gas plant (Cengiz Enerji / Cenergo, online 2022), Tashkent region; est. 0.4 bcm/yr",
+      "merged_from": [
+        "plant-power-cengiz-enerji-tashkent",
+        "pw-cengiz-jizzakh"
+      ]
+    },
+    {
+      "id": "plant-power-cengiz-energji-sirdaryo",
+      "name": "Cengiz Enerji Sirdaryo (Khavast)",
+      "lon": 68.83422,
+      "lat": 40.28482,
+      "mw": 220,
+      "status": "operating",
+      "detail": "220 MW gas-engine power plant (Cengiz Enerji / Cenergo, online 2022), Khavast, Syrdarya; est. 0.37 bcm/yr",
+      "merged_from": [
+        "plant-power-cengiz-energji-sirdaryo",
+        "pw-cengiz-jizzakh"
+      ]
+    },
+    {
+      "id": "plant-power-surkhandarya",
+      "name": "Surkhandarya CCGT (Angor)",
+      "lon": 67.25209,
+      "lat": 37.37679,
+      "mw": 1560,
+      "status": "construction",
+      "detail": "1,560 MW combined-cycle gas plant under construction (Stone City Energy, ~75% built Oct 2026); est. 2.0 bcm/yr",
+      "merged_from": [
+        "plant-power-surkhandarya",
+        "pw-surkhan"
+      ]
+    },
+    {
+      "id": "plant-power-takhiatash",
+      "name": "Takhiatash Thermal Power Plant",
+      "lon": 59.55476,
+      "lat": 42.31524,
+      "mw": 980,
+      "status": "operating",
+      "detail": "980 MW gas CCGT (2×280 MW) & steam (2×210 MW) plant; est. 1.0 bcm/yr, main power load in Karakalpakstan",
+      "merged_from": [
+        "plant-power-takhiatash",
+        "pw-takhiatash"
+      ]
+    },
+    {
+      "id": "plant-power-turakurgan",
+      "name": "Turakurgan CCGT Power Plant",
+      "lon": 71.45828,
+      "lat": 40.99705,
+      "mw": 900,
+      "status": "operating",
+      "detail": "900 MW combined-cycle gas plant (online 2019–20, Namangan); est. 1.1–1.3 bcm/yr, largest load in Fergana Valley",
+      "merged_from": [
+        "plant-power-turakurgan",
+        "pw-turakurgan"
+      ]
+    },
+    {
+      "id": "plant-power-jizzakh-combined-cycle-gas-turbine",
+      "name": "Cengiz Enerji Jizzakh CCGT",
+      "lon": 67.94335,
+      "lat": 40.09203,
+      "mw": 550,
+      "status": "construction",
+      "detail": "550 MW combined-cycle gas plant under construction (Cengiz Enerji, target 2027); est. 0.75 bcm/yr",
+      "merged_from": [
+        "plant-power-jizzakh-combined-cycle-gas-turbine",
+        "pw-cengiz-jizzakh"
+      ]
+    },
+    {
+      "id": "plant-power-fergana",
+      "name": "Fergana CHP Thermal Power Plant",
+      "lon": 71.7819,
+      "lat": 40.4491,
+      "mw": 329,
+      "status": "operating",
+      "detail": "329 MW gas-fired heat & power plant (Thermal Power Stations JSC; 100 MW expansion under construction), Fergana",
+      "merged_from": [
+        "plant-power-fergana",
+        "pw-ferganaazot"
+      ]
+    },
+    {
+      "id": "plant-power-bukhara",
+      "name": "Aksa Enerji Bukhara",
+      "lon": 64.31197,
+      "lat": 39.76694,
+      "mw": 270,
+      "status": "operating",
+      "detail": "270 MW gas-engine power plant (Aksa Enerji, online 2021), Bukhara; est. 0.5 bcm/yr gas demand",
+      "merged_from": [
+        "plant-power-bukhara",
+        "pw-aksa-bukhara"
+      ]
+    },
+    {
+      "id": "plant-power-yangiaryk",
+      "name": "Odaş Enerji Khorezm (Yangiaryk)",
+      "lon": 60.5934,
+      "lat": 41.3498,
+      "mw": 174,
+      "status": "operating",
+      "detail": "174 MW gas-engine power plant (Odaş Enerji), Yangiaryk, Khorezm; est. 0.3 bcm/yr gas demand",
+      "merged_from": [
+        "plant-power-yangiaryk",
+        "pw-odas"
+      ]
+    },
+    {
+      "id": "plant-power-yunusabad",
+      "name": "Yunusabad Gas Cogeneration Plant",
+      "lon": 69.2591,
+      "lat": 41.3685,
+      "mw": 100,
+      "status": "operating",
+      "detail": "100 MW gas-fired cogeneration & district heating plant, Tashkent",
+      "merged_from": [
+        "plant-power-yunusabad"
+      ]
+    }
+  ],
+  "processing_plants": [
+    {
+      "id": "pl-mubarek",
+      "name": "Mubarek Gas Processing Plant",
+      "category": "gas_processing",
+      "lon": 65.2945,
+      "lat": 39.18479,
+      "coord_source": "surveyed",
+      "cap_bcm": 30.0,
+      "detail": "Sour-gas processing · 30 bcm/yr design · 43% loaded (Q1 2026) · Uzbekneftegaz",
+      "merged_from": [
+        "pl-mubarek",
+        "plant-mubarek-gpp"
+      ]
+    },
+    {
+      "id": "pl-shurtan-gpp",
+      "name": "Shurtan Gas Processing Plant",
+      "category": "gas_processing",
+      "lon": 65.957,
+      "lat": 38.6831,
+      "coord_source": "atlas",
+      "cap_bcm": 20.0,
+      "detail": "Field gas treatment · 20 bcm/yr design · 60% loaded (Q1 2026) · Uzbekneftegaz (Shurtan production unit)",
+      "merged_from": [
+        "pl-shurtan-gpp",
+        "plant-shurtan-ngdu-gas-treatment"
+      ]
+    },
+    {
+      "id": "pl-kandym",
+      "name": "Kandym Gas Processing Complex",
+      "category": "gas_processing",
+      "lon": 63.46942,
+      "lat": 39.61751,
+      "coord_source": "surveyed",
+      "cap_bcm": 8.1,
+      "detail": "Sour-gas processing · 8.1 bcm/yr · Lukoil Uzbekistan Operating Company (Lukoil 90%, Uzbekneftegaz 10%)",
+      "merged_from": [
+        "pl-kandym",
+        "plant-kandym-gpc"
+      ]
+    },
+    {
+      "id": "pl-gazli",
+      "name": "Gazli Gas Processing Plant",
+      "category": "gas_processing",
+      "lon": 62.9209,
+      "lat": 40.1785,
+      "coord_source": "atlas",
+      "cap_bcm": 4.5,
+      "detail": "At Uchkyr · 4.5 bcm/yr · 64% loaded (Q1 2026) · Uzbekneftegaz",
+      "merged_from": [
+        "pl-gazli",
+        "plant-gazli-gas-processing"
+      ]
+    },
+    {
+      "id": "pl-ustyurt",
+      "name": "Ustyurt Gas-Chemical Complex",
+      "category": "gas_chemical",
+      "lon": 58.26724,
+      "lat": 43.17797,
+      "coord_source": "surveyed",
+      "cap_bcm": 4.5,
+      "detail": "Polymers · 4.5 bcm/yr feed · Uz-Kor Gas Chemical (Uzbekneftegaz 50%; Kogas, Lotte and GS E&R 50%)",
+      "merged_from": [
+        "pl-ustyurt",
+        "plant-ustyurt-gcc"
+      ]
+    },
+    {
+      "id": "pl-dzharkuduk",
+      "name": "Dzharkuduk Gas Treatment Plant",
+      "category": "gas_processing",
+      "lon": 66.3157,
+      "lat": 38.3491,
+      "coord_source": "atlas",
+      "cap_bcm": 4.4,
+      "detail": "Southwest Gissar · 4.4 bcm/yr · Lukoil (Southwest Gissar agreement, to 2043)",
+      "merged_from": [
+        "pl-dzharkuduk"
+      ]
+    },
+    {
+      "id": "pl-shurtan-gcc",
+      "name": "Shurtan Gas-Chemical Complex",
+      "category": "gas_chemical",
+      "lon": 65.80588,
+      "lat": 38.45881,
+      "coord_source": "surveyed",
+      "cap_bcm": 4.0,
+      "detail": "Polyethylene · 4 bcm/yr feed · 105% loaded (2024 feed against design) · Uzbekneftegaz",
+      "merged_from": [
+        "pl-shurtan-gcc",
+        "plant-shurtan-gcc"
+      ]
+    },
+    {
+      "id": "pl-gtl",
+      "name": "Uzbekistan GTL",
+      "category": "gtl",
+      "lon": 65.78775,
+      "lat": 38.46404,
+      "coord_source": "surveyed",
+      "cap_bcm": 3.6,
+      "detail": "Gas-to-liquids · 3.6 bcm/yr feed · Uzbekneftegaz 100%",
+      "merged_from": [
+        "pl-gtl",
+        "plant-uzbekistan-gtl"
+      ]
+    },
+    {
+      "id": "pl-mto",
+      "name": "MTO Gas-Chemical Complex (stalled)",
+      "category": "gas_chemical",
+      "lon": 63.8425,
+      "lat": 39.5187,
+      "coord_source": "atlas",
+      "cap_bcm": 1.3,
+      "detail": "Planned · 1.3 bcm/yr feed",
+      "merged_from": [
+        "pl-mto",
+        "plant-gcc-mto"
+      ]
+    },
+    {
+      "id": "pw-navoiyazot",
+      "name": "Navoiyazot Ammonia & Urea Complex",
+      "category": "fertilizer",
+      "lon": 65.33033,
+      "lat": 40.11239,
+      "coord_source": "surveyed",
+      "cap_bcm": 1.15,
+      "detail": "Ammonia and urea · gas as feedstock · The state’s 75% stake is slated for sale; not sold as of Oct 2026",
+      "merged_from": [
+        "pw-navoiyazot",
+        "plant-navoiyazot"
+      ]
+    },
+    {
+      "id": "pw-ferganaazot",
+      "name": "Farg'onaazot Ammonia & Urea Plant",
+      "category": "fertilizer",
+      "lon": 71.7884,
+      "lat": 40.4365,
+      "coord_source": "atlas",
+      "cap_bcm": 0.52,
+      "detail": "Ammonia and urea · 329 MW plant",
+      "merged_from": [
+        "pw-ferganaazot",
+        "plant-fargonaazot"
+      ]
+    },
+    {
+      "id": "pw-maxam",
+      "name": "Maxam-Chirchiq Ammonia Plant",
+      "category": "fertilizer",
+      "lon": 69.57686,
+      "lat": 41.45579,
+      "coord_source": "surveyed",
+      "cap_bcm": 0.48,
+      "detail": "Ammonia · suspended Nov 2025 · Court-ordered suspension Nov 2025",
+      "merged_from": [
+        "pw-maxam",
+        "plant-maxam-chirchiq"
+      ]
+    }
+  ],
+  "storage": [
+    {
+      "id": "ugs-gazli",
+      "name": "Gazli Underground Gas Storage",
+      "lon": 63.482,
+      "lat": 40.214,
+      "coord_source": "atlas",
+      "working_bcm": 4.5,
+      "detail": "Depleted gas field · 4.5 bcm working gas · Fill: Filled before winter, Oct 2024 · Gazli Gas Storage joint venture, founded Oct 2018",
+      "merged_from": [
+        "ugs-gazli",
+        "storage-gazli"
+      ]
+    },
+    {
+      "id": "ugs-khodjaabad",
+      "name": "Khodjaabad Underground Gas Storage",
+      "lon": 72.46,
+      "lat": 40.69,
+      "coord_source": "atlas",
+      "working_bcm": 0.9,
+      "detail": "Depleted oil-gas field · 0.9 bcm · Fill: Filled before winter, Oct 2024 · Uztransgaz",
+      "merged_from": [
+        "ugs-khodjaabad",
+        "storage-khodjaabad"
+      ]
+    },
+    {
+      "id": "ugs-sokh",
+      "name": "Northern Sokh Underground Gas Storage",
+      "lon": 71.26,
+      "lat": 40.32,
+      "coord_source": "atlas",
+      "working_bcm": 1.3,
+      "detail": "Idle since 2011 · 1.3 bcm active",
+      "merged_from": [
+        "ugs-sokh",
+        "storage-north-sokh"
+      ]
+    },
+    {
+      "id": "ugs-korabayir",
+      "name": "Korabayir Underground Gas Storage (Planned)",
+      "lon": 65.686,
+      "lat": 38.9607,
+      "coord_source": "atlas",
+      "working_bcm": 1.5,
+      "detail": "Planned with CNPC · 1.5 bcm",
+      "merged_from": [
+        "ugs-korabayir",
+        "storage-koson"
+      ]
+    }
+  ],
+  "pipelines": [
+    {
+      "id": "p-cac-rev",
+      "name": "Central Asia–Center 4/5, reverse route for Russian gas",
+      "short": "CAC reverse",
+      "sys": "cac",
+      "status": "operating",
+      "reversed": true,
+      "cap_bcm": 6.5,
+      "flow_bcm": 6.48,
+      "flow_year": "2025",
+      "dia": "1,220–1,420 mm",
+      "pts": [
+        [
+          54.736,
+          45.878
+        ],
+        [
+          55.239,
+          45.311
+        ],
+        [
+          55.777,
+          45.045
+        ],
+        [
+          55.803,
+          45.003
+        ],
+        [
+          56.188,
+          44.782
+        ],
+        [
+          57.343,
+          44.085
+        ],
+        [
+          57.527,
+          43.965
+        ],
+        [
+          58.11,
+          43.464
+        ],
+        [
+          58.211,
+          43.166
+        ]
+      ],
+      "detail": "Design 6.5 bcm/yr · Flow 6.48 bcm/yr (2025) · Ø 1,220–1,420 mm · Uztransgaz (Urgenchtransgaz branch); in Kazakhstan Intergas Central Asia /… · North to south since 7 Oct 2023 · Consolidated 3 parallel strings",
+      "merged_from": [
+        "p-cac-rev",
+        "pipeline-cac-4",
+        "pipeline-cac-5",
+        "pipeline-khiva-beyneu"
+      ]
+    },
+    {
+      "id": "p-cac-south",
+      "name": "Central Asia–Center, Turkmen feed and Khiva–Akchalak section",
+      "short": "CAC, Khiva–Akchalak",
+      "sys": "cac",
+      "status": "partial",
+      "reversed": false,
+      "cap_bcm": null,
+      "flow_bcm": null,
+      "flow_year": null,
+      "dia": "1,220–1,420 mm",
+      "pts": [
+        [
+          61.339,
+          37.397
+        ],
+        [
+          61.413,
+          37.791
+        ],
+        [
+          61.63,
+          38.261
+        ],
+        [
+          61.667,
+          38.556
+        ],
+        [
+          61.369,
+          39.34
+        ],
+        [
+          61.073,
+          39.691
+        ],
+        [
+          60.939,
+          39.956
+        ],
+        [
+          60.842,
+          40.267
+        ],
+        [
+          60.553,
+          40.923
+        ],
+        [
+          60.475,
+          41.163
+        ],
+        [
+          60.347,
+          41.325
+        ],
+        [
+          60.217,
+          41.331
+        ],
+        [
+          59.849,
+          41.493
+        ],
+        [
+          59.45,
+          41.772
+        ],
+        [
+          59.313,
+          41.959
+        ],
+        [
+          58.895,
+          42.161
+        ],
+        [
+          58.508,
+          42.294
+        ],
+        [
+          58.187,
+          42.547
+        ],
+        [
+          58.127,
+          42.641
+        ],
+        [
+          58.19,
+          43.036
+        ],
+        [
+          58.211,
+          43.166
+        ]
+      ],
+      "detail": "Ø 1,220–1,420 mm · Turkmengaz in Turkmenistan; Uztransgaz (Urgenchtransgaz) in Uzbekistan · Consolidated 2 parallel strings",
+      "merged_from": [
+        "p-cac-south",
+        "pipeline-cac-1",
+        "pipeline-cac-2"
+      ]
+    },
+    {
+      "id": "p-cac-gazli",
+      "name": "Central Asia–Center 1/2, Gazli branch",
+      "short": "CAC Gazli branch",
+      "sys": "cac",
+      "status": "partial",
+      "reversed": false,
+      "cap_bcm": null,
+      "flow_bcm": null,
+      "flow_year": null,
+      "dia": "",
+      "pts": [
+        [
+          63.461,
+          40.212
+        ],
+        [
+          63.114,
+          40.164
+        ],
+        [
+          62.923,
+          40.171
+        ],
+        [
+          62.831,
+          40.139
+        ],
+        [
+          62.396,
+          40.153
+        ],
+        [
+          62.317,
+          40.3
+        ],
+        [
+          62.115,
+          40.478
+        ],
+        [
+          62.069,
+          40.591
+        ],
+        [
+          61.942,
+          40.757
+        ],
+        [
+          61.87,
+          40.989
+        ],
+        [
+          61.82,
+          41.062
+        ],
+        [
+          61.727,
+          41.115
+        ],
+        [
+          61.576,
+          41.119
+        ],
+        [
+          61.234,
+          41.144
+        ],
+        [
+          61.003,
+          41.201
+        ],
+        [
+          60.499,
+          41.141
+        ],
+        [
+          60.35,
+          41.328
+        ]
+      ],
+      "detail": "Uztransgaz; the middle section is on Turkmen territory",
+      "merged_from": [
+        "p-cac-gazli",
+        "pipeline-gazli-sarymay"
+      ]
+    },
+    {
+      "id": "p-bu",
+      "name": "Bukhara–Ural",
+      "short": "Bukhara–Ural",
+      "sys": "bu",
+      "status": "partial",
+      "reversed": false,
+      "cap_bcm": 8.0,
+      "flow_bcm": null,
+      "flow_year": null,
+      "dia": "1,020 mm, two strings",
+      "pts": [
+        [
+          63.413,
+          40.216
+        ],
+        [
+          62.782,
+          40.58
+        ],
+        [
+          62.667,
+          40.586
+        ],
+        [
+          62.072,
+          41.043
+        ],
+        [
+          61.899,
+          41.064
+        ],
+        [
+          61.476,
+          41.182
+        ],
+        [
+          61.283,
+          41.171
+        ],
+        [
+          60.837,
+          41.255
+        ],
+        [
+          60.696,
+          41.286
+        ],
+        [
+          60.655,
+          41.368
+        ],
+        [
+          60.604,
+          41.502
+        ],
+        [
+          60.526,
+          41.566
+        ],
+        [
+          60.336,
+          41.578
+        ],
+        [
+          60.113,
+          41.665
+        ],
+        [
+          60.038,
+          41.759
+        ],
+        [
+          59.777,
+          41.814
+        ],
+        [
+          59.692,
+          41.976
+        ],
+        [
+          59.496,
+          42.166
+        ],
+        [
+          59.471,
+          42.322
+        ],
+        [
+          59.37,
+          42.445
+        ],
+        [
+          59.061,
+          42.708
+        ],
+        [
+          58.819,
+          43.04
+        ],
+        [
+          58.589,
+          43.164
+        ],
+        [
+          58.324,
+          43.385
+        ],
+        [
+          58.231,
+          44.025
+        ],
+        [
+          58.166,
+          44.441
+        ],
+        [
+          58.163,
+          44.881
+        ],
+        [
+          58.36,
+          45.278
+        ],
+        [
+          58.526,
+          45.577
+        ]
+      ],
+      "detail": "Design 8 bcm/yr · Ø 1,020 mm, two strings · Uztransgaz (Urgenchtransgaz; Kungrad pipeline department) · Built south to north · Consolidated 2 parallel strings",
+      "merged_from": [
+        "p-bu",
+        "pipeline-bukhara-ural-1",
+        "pipeline-bukhara-ural-2"
+      ]
+    },
+    {
+      "id": "p-china",
+      "name": "Central Asia–China, Lines A, B and C",
+      "short": "Central Asia–China A/B/C",
+      "sys": "china",
+      "status": "operating",
+      "reversed": false,
+      "cap_bcm": 55.0,
+      "flow_bcm": 36.2,
+      "flow_year": "2024",
+      "dia": "A/B 1,067 mm, C 1,219 mm",
+      "pts": [
+        [
+          64.755,
+          38.612
+        ],
+        [
+          64.746,
+          38.622
+        ],
+        [
+          64.812,
+          38.687
+        ],
+        [
+          64.806,
+          38.732
+        ],
+        [
+          64.593,
+          38.879
+        ],
+        [
+          64.597,
+          39.008
+        ],
+        [
+          64.58,
+          39.049
+        ],
+        [
+          64.128,
+          39.339
+        ],
+        [
+          64.042,
+          39.431
+        ],
+        [
+          63.99,
+          39.459
+        ],
+        [
+          63.99,
+          39.599
+        ],
+        [
+          63.965,
+          39.623
+        ],
+        [
+          63.811,
+          39.694
+        ],
+        [
+          63.81,
+          39.736
+        ],
+        [
+          63.552,
+          40.161
+        ],
+        [
+          63.559,
+          40.201
+        ],
+        [
+          63.79,
+          40.239
+        ],
+        [
+          64.183,
+          40.32
+        ],
+        [
+          64.291,
+          40.444
+        ],
+        [
+          64.769,
+          40.575
+        ],
+        [
+          64.794,
+          40.6
+        ],
+        [
+          64.904,
+          40.883
+        ],
+        [
+          65.071,
+          40.994
+        ],
+        [
+          65.308,
+          41.079
+        ],
+        [
+          65.402,
+          41.059
+        ],
+        [
+          65.486,
+          41.06
+        ],
+        [
+          65.818,
+          41.12
+        ],
+        [
+          66.153,
+          41.162
+        ],
+        [
+          66.434,
+          41.231
+        ],
+        [
+          66.69,
+          41.275
+        ],
+        [
+          67.909,
+          41.627
+        ],
+        [
+          68.047,
+          41.659
+        ]
+      ],
+      "detail": "Design 55 bcm/yr · Flow 36.2 bcm/yr (2024) · Ø A/B 1,067 mm, C 1,219 mm · Asia Trans Gas (Uzbekneftegaz 50%, CNPC 50%), registered 2008 · Consolidated 3 parallel strings",
+      "merged_from": [
+        "p-china",
+        "pipeline-cagp-line-a",
+        "pipeline-cagp-line-b",
+        "pipeline-cagp-line-c"
+      ]
+    },
+    {
+      "id": "p-china-d",
+      "name": "Central Asia–China, Line D",
+      "short": "Line D (planned)",
+      "sys": "china",
+      "status": "planned",
+      "reversed": false,
+      "cap_bcm": 30.0,
+      "flow_bcm": null,
+      "flow_year": null,
+      "dia": "1,219 mm",
+      "pts": [
+        [
+          65.6,
+          37.25
+        ],
+        [
+          66.45,
+          37.38
+        ],
+        [
+          67.0,
+          37.67
+        ],
+        [
+          67.58,
+          37.83
+        ],
+        [
+          67.9,
+          38.27
+        ],
+        [
+          68.05,
+          38.47
+        ],
+        [
+          68.23,
+          38.51
+        ],
+        [
+          68.79,
+          38.56
+        ],
+        [
+          70.3,
+          39.0
+        ],
+        [
+          71.9,
+          39.3
+        ],
+        [
+          73.92,
+          39.68
+        ],
+        [
+          75.25,
+          39.72
+        ]
+      ],
+      "detail": "Design 30 bcm/yr · Ø 1,219 mm · A CNPC–Uzbekneftegaz joint venture was agreed in Aug 2014",
+      "merged_from": [
+        "p-china-d",
+        "pipeline-cagp-line-d"
+      ]
+    },
+    {
+      "id": "p-gazli-kagan",
+      "name": "Gazli–Kagan",
+      "short": "Gazli–Kagan",
+      "sys": "dom",
+      "status": "operating",
+      "reversed": false,
+      "cap_bcm": 12.8,
+      "flow_bcm": null,
+      "flow_year": null,
+      "dia": "720 and 1,020 mm, three strings",
+      "pts": [
+        [
+          63.413,
+          40.216
+        ],
+        [
+          63.745,
+          40.172
+        ],
+        [
+          63.928,
+          40.132
+        ],
+        [
+          64.04,
+          40.091
+        ],
+        [
+          64.155,
+          40.046
+        ],
+        [
+          64.351,
+          39.848
+        ],
+        [
+          64.512,
+          39.811
+        ],
+        [
+          64.552,
+          39.722
+        ]
+      ],
+      "detail": "Design 12.8 bcm/yr · Ø 720 and 1,020 mm, three strings · Uztransgaz · Feeds Jizzakh, Syrdarya, Tashkent and the Fergana valley, about half of national demand · Consolidated 4 parallel strings",
+      "merged_from": [
+        "p-gazli-kagan",
+        "pipeline-gazli-kagan",
+        "pipeline-gazli-kagan-1-2",
+        "pipeline-gazli-kagan-3",
+        "pipeline-gazli-kagan-4"
+      ]
+    },
+    {
+      "id": "p-gazli-nukus",
+      "name": "Gazli–Nukus",
+      "short": "Gazli–Nukus",
+      "sys": "dom",
+      "status": "operating",
+      "reversed": false,
+      "cap_bcm": 12.0,
+      "flow_bcm": null,
+      "flow_year": null,
+      "dia": "1,220 mm",
+      "pts": [
+        [
+          59.624,
+          42.56
+        ],
+        [
+          59.705,
+          42.538
+        ],
+        [
+          60.119,
+          42.286
+        ],
+        [
+          60.295,
+          42.238
+        ],
+        [
+          60.486,
+          42.244
+        ],
+        [
+          60.655,
+          42.141
+        ],
+        [
+          60.803,
+          42.108
+        ],
+        [
+          60.936,
+          42.017
+        ],
+        [
+          61.121,
+          41.924
+        ],
+        [
+          61.14,
+          41.918
+        ],
+        [
+          61.138,
+          41.748
+        ],
+        [
+          61.15,
+          41.55
+        ],
+        [
+          61.62,
+          41.28
+        ],
+        [
+          62.1,
+          41.075
+        ],
+        [
+          62.7,
+          40.62
+        ],
+        [
+          62.8,
+          40.61
+        ],
+        [
+          63.413,
+          40.25
+        ]
+      ],
+      "detail": "Design 12 bcm/yr · Ø 1,220 mm · Uztransgaz · Built to carry gas north",
+      "merged_from": [
+        "p-gazli-nukus",
+        "pipeline-gazli-nukus"
+      ]
+    },
+    {
+      "id": "p-bgr-tba",
+      "name": "Bukhara–Tashkent–Bishkek–Almaty",
+      "short": "Bukhara–Tashkent–Bishkek–Almaty",
+      "sys": "dom",
+      "status": "operating",
+      "reversed": false,
+      "cap_bcm": 12.0,
+      "flow_bcm": null,
+      "flow_year": null,
+      "dia": "700–1,020 mm, two strings",
+      "pts": [
+        [
+          64.53,
+          39.73
+        ],
+        [
+          65.93,
+          39.92
+        ],
+        [
+          67.59,
+          40.02
+        ],
+        [
+          67.84,
+          40.12
+        ],
+        [
+          68.78,
+          40.245
+        ],
+        [
+          68.78,
+          40.49
+        ],
+        [
+          68.76,
+          40.94
+        ],
+        [
+          69.15,
+          41.25
+        ],
+        [
+          69.3,
+          41.55
+        ],
+        [
+          69.596,
+          42.317
+        ]
+      ],
+      "detail": "Design 12 bcm/yr · Ø 700–1,020 mm, two strings · Uztransgaz; Intergas Central Asia in Kazakhstan; Gazprom Kyrgyzstan · Consolidated 2 parallel strings",
+      "merged_from": [
+        "p-bgr-tba",
+        "pipeline-bgr-tba-1",
+        "pipeline-bgr-tba-2"
+      ]
+    },
+    {
+      "id": "p-mub-zir",
+      "name": "Mubarek–Zirabulak",
+      "short": "Mubarek–Zirabulak",
+      "sys": "dom",
+      "status": "operating",
+      "reversed": false,
+      "cap_bcm": null,
+      "flow_bcm": null,
+      "flow_year": null,
+      "dia": "1,020 mm, three strings",
+      "pts": [
+        [
+          65.15,
+          39.26
+        ],
+        [
+          65.5,
+          39.58
+        ],
+        [
+          65.93,
+          39.92
+        ]
+      ],
+      "detail": "Ø 1,020 mm, three strings · Uztransgaz · Consolidated 4 parallel strings",
+      "merged_from": [
+        "p-mub-zir",
+        "pipeline-mubarek-zirabulak",
+        "pipeline-mubarek-zirabulak-1",
+        "pipeline-mubarek-zirabulak-2",
+        "pipeline-mubarek-zirabulak-3"
+      ]
+    },
+    {
+      "id": "p-dbst",
+      "name": "Dzharkak–Bukhara–Samarkand–Tashkent",
+      "short": "Dzharkak–Bukhara–Samarkand–Tashkent",
+      "sys": "dom",
+      "status": "operating",
+      "reversed": false,
+      "cap_bcm": null,
+      "flow_bcm": null,
+      "flow_year": null,
+      "dia": "",
+      "pts": [
+        [
+          64.85,
+          39.55
+        ],
+        [
+          64.56,
+          39.74
+        ],
+        [
+          65.38,
+          40.08
+        ],
+        [
+          66.26,
+          39.9
+        ],
+        [
+          66.97,
+          39.65
+        ],
+        [
+          67.86,
+          40.16
+        ],
+        [
+          68.72,
+          40.5
+        ],
+        [
+          69.24,
+          41.3
+        ]
+      ],
+      "detail": "Uztransgaz",
+      "merged_from": [
+        "p-dbst",
+        "pipeline-jarkak-bukhara-samarkand-tashkent"
+      ]
+    },
+    {
+      "id": "p-mubarek-kagan",
+      "name": "Mubarek–Kagan",
+      "short": "Mubarek–Kagan",
+      "sys": "dom",
+      "status": "operating",
+      "reversed": false,
+      "cap_bcm": null,
+      "flow_bcm": null,
+      "flow_year": null,
+      "dia": "",
+      "pts": [
+        [
+          65.15,
+          39.26
+        ],
+        [
+          64.85,
+          39.5
+        ],
+        [
+          64.552,
+          39.722
+        ]
+      ],
+      "detail": "Uztransgaz · Consolidated 4 parallel strings",
+      "merged_from": [
+        "p-mubarek-kagan",
+        "pipeline-mubarek-kagan",
+        "pipeline-mubarek-kagan-1",
+        "pipeline-mubarek-kagan-2",
+        "pipeline-mubarek-gpp-ks0"
+      ]
+    },
+    {
+      "id": "p-sst",
+      "name": "Shurtan–Syrdarya–Tashkent",
+      "short": "Shurtan–Syrdarya–Tashkent",
+      "sys": "dom",
+      "status": "operating",
+      "reversed": false,
+      "cap_bcm": null,
+      "flow_bcm": null,
+      "flow_year": null,
+      "dia": "",
+      "pts": [
+        [
+          66.05,
+          38.55
+        ],
+        [
+          66.57,
+          39.03
+        ],
+        [
+          67.05,
+          39.55
+        ],
+        [
+          67.8,
+          40.06
+        ],
+        [
+          68.74,
+          40.21
+        ],
+        [
+          69.1,
+          40.23
+        ],
+        [
+          69.16,
+          40.8
+        ],
+        [
+          69.22,
+          41.24
+        ]
+      ],
+      "detail": "Uztransgaz · Supplies Syrdarya power station and Tashkent region from the Shurtan group · Consolidated 3 parallel strings",
+      "merged_from": [
+        "p-sst",
+        "pipeline-shurtan-syrdarya",
+        "pipeline-syrdarya-tashgres",
+        "pipeline-paxtakor-yangiyer"
+      ]
+    },
+    {
+      "id": "p-kelif-mubarek",
+      "name": "Kelif–Mubarek",
+      "short": "Kelif–Mubarek",
+      "sys": "dom",
+      "status": "partial",
+      "reversed": false,
+      "cap_bcm": null,
+      "flow_bcm": null,
+      "flow_year": null,
+      "dia": "",
+      "pts": [
+        [
+          66.27,
+          37.35
+        ],
+        [
+          65.62,
+          38.4
+        ],
+        [
+          65.15,
+          39.26
+        ]
+      ],
+      "detail": "Uztransgaz",
+      "merged_from": [
+        "p-kelif-mubarek",
+        "pipeline-kelif-mubarek"
+      ]
+    },
+    {
+      "id": "p-shurtan-sherabad",
+      "name": "Shurtan–Sherabad",
+      "short": "Shurtan–Sherabad",
+      "sys": "dom",
+      "status": "operating",
+      "reversed": false,
+      "cap_bcm": 1.0,
+      "flow_bcm": null,
+      "flow_year": null,
+      "dia": "",
+      "pts": [
+        [
+          66.05,
+          38.55
+        ],
+        [
+          66.25,
+          38.62
+        ],
+        [
+          66.5,
+          38.35
+        ],
+        [
+          67.0,
+          38.21
+        ],
+        [
+          67.0,
+          37.67
+        ]
+      ],
+      "detail": "Design 1 bcm/yr · Uztransgaz · Consolidated 3 parallel strings",
+      "merged_from": [
+        "p-shurtan-sherabad",
+        "pipeline-shurtan-sherabad",
+        "pipeline-shurtan-sherabad-2",
+        "pipeline-termez-2"
+      ]
+    },
+    {
+      "id": "p-yangiyer-akhangaran",
+      "name": "Yangiyer–Akhangaran",
+      "short": "Yangiyer–Akhangaran",
+      "sys": "dom",
+      "status": "operating",
+      "reversed": false,
+      "cap_bcm": null,
+      "flow_bcm": null,
+      "flow_year": null,
+      "dia": "",
+      "pts": [
+        [
+          68.78,
+          40.245
+        ],
+        [
+          69.2,
+          40.81
+        ],
+        [
+          69.633,
+          40.919
+        ]
+      ],
+      "detail": "Uztransgaz · Consolidated 3 parallel strings",
+      "merged_from": [
+        "p-yangiyer-akhangaran",
+        "pipeline-yangiyer-ahangaran-1",
+        "pipeline-yangiyer-ahangaran-2",
+        "pipeline-ahangaran-almalyk"
+      ]
+    },
+    {
+      "id": "p-akhangaran-pungan",
+      "name": "Akhangaran–Pungan",
+      "short": "Akhangaran–Pungan",
+      "sys": "dom",
+      "status": "operating",
+      "reversed": false,
+      "cap_bcm": 10.0,
+      "flow_bcm": null,
+      "flow_year": null,
+      "dia": "",
+      "pts": [
+        [
+          69.633,
+          40.919
+        ],
+        [
+          70.14,
+          41.02
+        ],
+        [
+          70.52,
+          41.1
+        ],
+        [
+          70.827,
+          40.739
+        ]
+      ],
+      "detail": "Design 10 bcm/yr · Uztransgaz (Fergana pipeline department) · Consolidated 2 parallel strings",
+      "merged_from": [
+        "p-akhangaran-pungan",
+        "pipeline-ahangaran-pungan",
+        "pipeline-ahangaran-pungan-loop"
+      ]
+    },
+    {
+      "id": "p-valley",
+      "name": "Fergana valley ring",
+      "short": "Fergana valley ring",
+      "sys": "dom",
+      "status": "operating",
+      "reversed": false,
+      "cap_bcm": null,
+      "flow_bcm": null,
+      "flow_year": null,
+      "dia": "",
+      "pts": [
+        [
+          70.827,
+          40.739
+        ],
+        [
+          70.94,
+          40.53
+        ],
+        [
+          71.26,
+          40.33
+        ],
+        [
+          71.79,
+          40.39
+        ],
+        [
+          72.46,
+          40.69
+        ],
+        [
+          72.34,
+          40.78
+        ],
+        [
+          71.67,
+          41.0
+        ],
+        [
+          70.827,
+          40.739
+        ]
+      ],
+      "detail": "Uztransgaz (Fergana pipeline department) · Distributes gas from the Kamchik line to the valley’s cities and connects the North Sokh… · Consolidated 3 parallel strings",
+      "merged_from": [
+        "p-valley",
+        "pipeline-sokh-namangan",
+        "pipeline-namangan-andijan",
+        "pipeline-rishtan-bypass"
+      ]
+    },
+    {
+      "id": "p-osh",
+      "name": "Khodjaabad–Osh",
+      "short": "Khodjaabad–Osh",
+      "sys": "exp",
+      "status": "operating",
+      "reversed": false,
+      "cap_bcm": null,
+      "flow_bcm": null,
+      "flow_year": null,
+      "dia": "",
+      "pts": [
+        [
+          72.46,
+          40.69
+        ],
+        [
+          72.81,
+          40.51
+        ]
+      ],
+      "detail": "",
+      "merged_from": [
+        "p-osh",
+        "pipeline-khodjaabad-osh"
+      ]
+    },
+    {
+      "id": "p-tajik",
+      "name": "Kelif–Dushanbe (Tajikistan supply)",
+      "short": "Kelif–Dushanbe",
+      "sys": "exp",
+      "status": "operating",
+      "reversed": false,
+      "cap_bcm": null,
+      "flow_bcm": null,
+      "flow_year": null,
+      "dia": "",
+      "pts": [
+        [
+          66.27,
+          37.35
+        ],
+        [
+          67.25,
+          37.3
+        ],
+        [
+          67.41,
+          37.51
+        ],
+        [
+          67.9,
+          38.27
+        ],
+        [
+          68.05,
+          38.47
+        ],
+        [
+          68.23,
+          38.51
+        ],
+        [
+          68.79,
+          38.56
+        ]
+      ],
+      "detail": "Consolidated 2 parallel strings",
+      "merged_from": [
+        "p-tajik",
+        "pipeline-kelif-dushanbe",
+        "pipeline-muzrabad-dushanbe"
+      ]
+    },
+    {
+      "id": "p-gazli-shymkent",
+      "name": "Gazli–Shymkent",
+      "short": "Gazli–Shymkent",
+      "sys": "exp",
+      "status": "operating",
+      "reversed": false,
+      "cap_bcm": 4.3,
+      "flow_bcm": null,
+      "flow_year": null,
+      "dia": "1,220 mm",
+      "pts": [
+        [
+          63.48,
+          40.17
+        ],
+        [
+          64.19,
+          40.275
+        ],
+        [
+          64.8,
+          40.535
+        ],
+        [
+          64.94,
+          40.85
+        ],
+        [
+          65.33,
+          41.035
+        ],
+        [
+          65.94,
+          41.085
+        ],
+        [
+          66.668,
+          41.235
+        ],
+        [
+          66.84,
+          41.339
+        ],
+        [
+          67.93,
+          41.635
+        ],
+        [
+          69.596,
+          42.317
+        ]
+      ],
+      "detail": "Design 4.3 bcm/yr · Ø 1,220 mm · Uztransgaz; Intergas Central Asia in Kazakhstan",
+      "merged_from": [
+        "p-gazli-shymkent",
+        "pipeline-gazli-shymkent"
+      ]
+    },
+    {
+      "id": "p-akchalak-kungrad",
+      "name": "Akchalak–Kungrad link",
+      "short": "Akchalak–Kungrad link",
+      "sys": "dom",
+      "status": "operating",
+      "reversed": false,
+      "cap_bcm": null,
+      "flow_bcm": null,
+      "flow_year": null,
+      "dia": "",
+      "pts": [
+        [
+          58.217,
+          43.172
+        ],
+        [
+          58.278,
+          43.262
+        ],
+        [
+          58.324,
+          43.281
+        ],
+        [
+          58.605,
+          43.153
+        ],
+        [
+          58.764,
+          43.049
+        ]
+      ],
+      "detail": "The import metering station sits beside Akchalak; this link lets northern gas reach Kungr…",
+      "merged_from": [
+        "p-akchalak-kungrad"
+      ]
+    },
+    {
+      "id": "p-shakhpakhty",
+      "name": "Shakhpakhty–Karakalpakiya",
+      "short": "Shakhpakhty–Karakalpakiya",
+      "sys": "dom",
+      "status": "operating",
+      "reversed": false,
+      "cap_bcm": null,
+      "flow_bcm": null,
+      "flow_year": null,
+      "dia": "810 mm",
+      "pts": [
+        [
+          56.397,
+          42.673
+        ],
+        [
+          56.199,
+          44.513
+        ],
+        [
+          56.215,
+          44.763
+        ],
+        [
+          56.191,
+          44.781
+        ]
+      ],
+      "detail": "Ø 810 mm · Takes Shakhpakhty field gas north to the Central Asia–Center corridor at Karakalpakiya",
+      "merged_from": [
+        "p-shakhpakhty",
+        "pipeline-shakhpakhty-karakalpakstan"
+      ]
+    },
+    {
+      "id": "p-urga",
+      "name": "Ustyurt field lines (Urga area)",
+      "short": "Ustyurt field lines (Urga area)",
+      "sys": "dom",
+      "status": "operating",
+      "reversed": false,
+      "cap_bcm": null,
+      "flow_bcm": null,
+      "flow_year": null,
+      "dia": "",
+      "pts": [
+        [
+          58.347,
+          43.751
+        ],
+        [
+          58.281,
+          43.678
+        ],
+        [
+          58.306,
+          43.455
+        ],
+        [
+          58.319,
+          43.394
+        ],
+        [
+          58.406,
+          43.319
+        ],
+        [
+          58.648,
+          43.123
+        ]
+      ],
+      "detail": "Collects gas from the Urga, Berdakh and neighbouring Ustyurt fields toward Kungrad",
+      "merged_from": [
+        "p-urga",
+        "pipeline-tegirmon-samantepa"
+      ]
+    },
+    {
+      "id": "p-ursatyevskaya-fergana",
+      "name": "Ursatyevskaya (Khavast)–Fergana gas pipeline",
+      "short": "Ursatyevskaya",
+      "sys": "exp",
+      "status": "operating",
+      "reversed": false,
+      "cap_bcm": null,
+      "flow_bcm": null,
+      "flow_year": null,
+      "dia": "",
+      "pts": [
+        [
+          68.8387,
+          40.2144
+        ],
+        [
+          71.2789,
+          40.3618
+        ],
+        [
+          71.78,
+          40.39
+        ]
+      ],
+      "detail": "Cross-border transit link via Sughd, TJ",
+      "merged_from": [
+        "pipeline-ursatyevskaya-fergana"
+      ]
+    },
+    {
+      "id": "p-ramitan-alat-karakul",
+      "name": "Ramitan–Alat–Karakul",
+      "short": "Ramitan–Alat–Karakul",
+      "sys": "dom",
+      "status": "operating",
+      "reversed": false,
+      "cap_bcm": null,
+      "flow_bcm": null,
+      "flow_year": null,
+      "dia": "320 mm",
+      "pts": [
+        [
+          64.3827,
+          39.9332
+        ],
+        [
+          63.8071,
+          39.4181
+        ],
+        [
+          63.8425,
+          39.5187
+        ]
+      ],
+      "detail": "Ø 320 mm · Uztransgaz regional trunk",
+      "merged_from": [
+        "pipeline-ramitan-alat-karakul"
+      ]
+    }
+  ],
+  "compressors": [
+    {
+      "id": "cs-karakalpakiya",
+      "name": "Karakalpakiya",
+      "lon": 56.18774,
+      "lat": 44.7821,
+      "coord_source": "surveyed",
+      "operator": "Uztransgaz",
+      "tag": "Central Asia–Center · first station inside the Kazakh border",
+      "val": "3 units restored",
+      "detail": "Central Asia–Center · first station inside the Kazakh border · Operator: Uztransgaz · 3 units restored · Workshop D: 3 units restored with gas-turbine engines in 2023 for reverse flow",
+      "merged_from": [
+        "cs-karakalpakiya",
+        "compressor-karakalpakiya"
+      ]
+    },
+    {
+      "id": "cs-akchalak",
+      "name": "Akchalak",
+      "lon": 58.20262,
+      "lat": 43.16934,
+      "coord_source": "surveyed",
+      "operator": "Uztransgaz",
+      "tag": "Central Asia–Center · import metering point",
+      "val": "6 units repaired",
+      "detail": "Central Asia–Center · import metering point · Operator: Uztransgaz · 6 units repaired · 6 units repaired in 2023",
+      "merged_from": [
+        "cs-akchalak",
+        "compressor-akchalak"
+      ]
+    },
+    {
+      "id": "cs-ks7",
+      "name": "KS-7 South Ustyurt",
+      "lon": 58.23074,
+      "lat": 44.0251,
+      "coord_source": "surveyed",
+      "operator": "Uztransgaz (Kungrad pipeline department)",
+      "tag": "Bukhara–Ural",
+      "val": "",
+      "detail": "Bukhara–Ural · Operator: Uztransgaz (Kungrad pipeline department)",
+      "merged_from": [
+        "cs-ks7",
+        "compressor-yuzhny-ustyurt"
+      ]
+    },
+    {
+      "id": "cs-kungrad",
+      "name": "Kungrad KS-6",
+      "lon": 58.82764,
+      "lat": 43.03673,
+      "coord_source": "surveyed",
+      "operator": "Uztransgaz (Kungrad pipeline department)",
+      "tag": "Bukhara–Ural · Ustyurt gas enters here",
+      "val": "",
+      "detail": "Bukhara–Ural · Ustyurt gas enters here · Operator: Uztransgaz (Kungrad pipeline department)",
+      "merged_from": [
+        "cs-kungrad",
+        "compressor-kungrad"
+      ]
+    },
+    {
+      "id": "cs-ks5",
+      "name": "KS-5",
+      "lon": 59.4036,
+      "lat": 42.4018,
+      "coord_source": "atlas",
+      "operator": "Uztransgaz",
+      "tag": "Bukhara–Ural · Khodjeyli–Nukus area",
+      "val": "",
+      "detail": "Bukhara–Ural · Khodjeyli–Nukus area · Operator: Uztransgaz",
+      "merged_from": [
+        "cs-ks5"
+      ]
+    },
+    {
+      "id": "cs-urgench",
+      "name": "Urgench",
+      "lon": 60.6615,
+      "lat": 41.3733,
+      "coord_source": "atlas",
+      "operator": "Uztransgaz (Urgenchtransgaz)",
+      "tag": "Bukhara–Ural · Khorezm",
+      "val": "",
+      "detail": "Bukhara–Ural · Khorezm · Operator: Uztransgaz (Urgenchtransgaz)",
+      "merged_from": [
+        "cs-urgench"
+      ]
+    },
+    {
+      "id": "cs-khiva",
+      "name": "Khiva",
+      "lon": 60.33829,
+      "lat": 41.32971,
+      "coord_source": "surveyed",
+      "operator": "Uztransgaz (Urgenchtransgaz)",
+      "tag": "Central Asia–Center",
+      "val": "",
+      "detail": "Central Asia–Center · Operator: Uztransgaz (Urgenchtransgaz)",
+      "merged_from": [
+        "cs-khiva",
+        "compressor-khiva"
+      ]
+    },
+    {
+      "id": "cs-gazli",
+      "name": "Gazli",
+      "lon": 63.466,
+      "lat": 40.2158,
+      "coord_source": "atlas",
+      "operator": "Uztransgaz",
+      "tag": "System hub · five lines meet",
+      "val": "top-5 power user",
+      "detail": "System hub · five lines meet · Operator: Uztransgaz · top-5 power user",
+      "merged_from": [
+        "cs-gazli",
+        "compressor-gazli-bcs-6"
+      ]
+    },
+    {
+      "id": "cs-wkc2",
+      "name": "WKC2",
+      "lon": 63.54992,
+      "lat": 40.17105,
+      "coord_source": "surveyed",
+      "operator": "Asia Trans Gas",
+      "tag": "Central Asia–China · 9 km east of Gazli",
+      "val": "",
+      "detail": "Central Asia–China · 9 km east of Gazli · Operator: Asia Trans Gas",
+      "merged_from": [
+        "cs-wkc2",
+        "compressor-atg-wkc2",
+        "compressor-atg-gcs"
+      ]
+    },
+    {
+      "id": "cs-wkc1",
+      "name": "WKC1",
+      "lon": 64.7574,
+      "lat": 38.7676,
+      "coord_source": "atlas",
+      "operator": "Asia Trans Gas",
+      "tag": "Central Asia–China · first station after the Turkmen border",
+      "val": "",
+      "detail": "Central Asia–China · first station after the Turkmen border · Operator: Asia Trans Gas",
+      "merged_from": [
+        "cs-wkc1"
+      ]
+    },
+    {
+      "id": "cs-ucs3",
+      "name": "UCS3",
+      "lon": 65.3926,
+      "lat": 41.0557,
+      "coord_source": "atlas",
+      "operator": "Asia Trans Gas",
+      "tag": "Central Asia–China · Tomdi district, Navoi",
+      "val": "",
+      "detail": "Central Asia–China · Tomdi district, Navoi · Operator: Asia Trans Gas",
+      "merged_from": [
+        "cs-ucs3",
+        "compressor-atg-ucs3"
+      ]
+    },
+    {
+      "id": "cs-wkc3",
+      "name": "WKC3",
+      "lon": 65.95981,
+      "lat": 41.12666,
+      "coord_source": "surveyed",
+      "operator": "Asia Trans Gas",
+      "tag": "Central Asia–China · Tomdi district, Navoi",
+      "val": "",
+      "detail": "Central Asia–China · Tomdi district, Navoi · Operator: Asia Trans Gas",
+      "merged_from": [
+        "cs-wkc3",
+        "compressor-atg-wkc3"
+      ]
+    },
+    {
+      "id": "cs-kagan",
+      "name": "Kagan",
+      "lon": 64.51,
+      "lat": 39.81,
+      "coord_source": "atlas",
+      "operator": "Uztransgaz",
+      "tag": "Gazli–Kagan into the eastern trunk",
+      "val": "top-5 power user",
+      "detail": "Gazli–Kagan into the eastern trunk · Operator: Uztransgaz · top-5 power user",
+      "merged_from": [
+        "cs-kagan"
+      ]
+    },
+    {
+      "id": "cs-mubarek",
+      "name": "Mubarek",
+      "lon": 65.15,
+      "lat": 39.26,
+      "coord_source": "atlas",
+      "operator": "Uztransgaz",
+      "tag": "Mubarek–Kagan and Mubarek–Zirabulak",
+      "val": "",
+      "detail": "Mubarek–Kagan and Mubarek–Zirabulak · Operator: Uztransgaz",
+      "merged_from": [
+        "cs-mubarek"
+      ]
+    },
+    {
+      "id": "cs-zirabulak",
+      "name": "Zirabulak",
+      "lon": 65.93,
+      "lat": 39.92,
+      "coord_source": "atlas",
+      "operator": "Uztransgaz",
+      "tag": "Eastern trunk · at Aktash",
+      "val": "top-5 power user",
+      "detail": "Eastern trunk · at Aktash · Operator: Uztransgaz · top-5 power user",
+      "merged_from": [
+        "cs-zirabulak"
+      ]
+    },
+    {
+      "id": "cs-gallaaral",
+      "name": "Gallaaral",
+      "lon": 67.59,
+      "lat": 40.02,
+      "coord_source": "atlas",
+      "operator": "Uztransgaz",
+      "tag": "Eastern trunk · Jizzakh region",
+      "val": "12+ units",
+      "detail": "Eastern trunk · Jizzakh region · Operator: Uztransgaz · 12+ units · At least 12: twelve units tripped together on 25 Jan 2022 and pressure in the eastern system t…",
+      "merged_from": [
+        "cs-gallaaral",
+        "compressor-gallaorol-ks-3"
+      ]
+    },
+    {
+      "id": "cs-yangiyer",
+      "name": "Yangiyer",
+      "lon": 68.78,
+      "lat": 40.245,
+      "coord_source": "atlas",
+      "operator": "Uztransgaz",
+      "tag": "Eastern trunk · split to Tashkent and the valley",
+      "val": "68 MW installed",
+      "detail": "Eastern trunk · split to Tashkent and the valley · Operator: Uztransgaz · 68 MW installed",
+      "merged_from": [
+        "cs-yangiyer"
+      ]
+    },
+    {
+      "id": "cs-akhangaran",
+      "name": "Akhangaran",
+      "lon": 69.6334,
+      "lat": 40.9187,
+      "coord_source": "atlas",
+      "operator": "Uztransgaz",
+      "tag": "Start of the Fergana valley line",
+      "val": "",
+      "detail": "Start of the Fergana valley line · Operator: Uztransgaz",
+      "merged_from": [
+        "cs-akhangaran"
+      ]
+    },
+    {
+      "id": "cs-khodjaabad",
+      "name": "Khodjaabad storage station",
+      "lon": 72.46,
+      "lat": 40.69,
+      "coord_source": "atlas",
+      "operator": "Uztransgaz",
+      "tag": "Storage injection · Fergana valley",
+      "val": "3 × LM1600",
+      "detail": "Storage injection · Fergana valley · Operator: Uztransgaz · 3 × LM1600 · 3 GE LM1600 gas turbines (12.5 MW each per ADB; 15 MW per Turboden), commissioned 1998",
+      "merged_from": [
+        "cs-khodjaabad",
+        "compressor-khodjaabad-ugs-cs"
+      ]
+    }
+  ],
+  "borders": [
+    {
+      "id": "b-olot",
+      "name": "Turkmen border, Central Asia–China",
+      "short": "Olot crossing",
+      "lon": 64.803,
+      "lat": 38.678,
+      "coord_source": "atlas",
+      "val": "55 bcm/yr",
+      "detail": "Turkmenistan → Uzbekistan · Lines A/B/C · 55 bcm/yr",
+      "merged_from": [
+        "b-olot",
+        "border-cagp-gedaim"
+      ]
+    },
+    {
+      "id": "b-china-kz",
+      "name": "Kazakh border, Central Asia–China",
+      "short": "Central Asia–China exit",
+      "lon": 66.676,
+      "lat": 41.273,
+      "coord_source": "atlas",
+      "val": "55 bcm/yr",
+      "detail": "Uzbekistan → Kazakhstan · Lines A/B/C · 55 bcm/yr",
+      "merged_from": [
+        "b-china-kz",
+        "border-cagp-uzbekistan-kazakhstan"
+      ]
+    },
+    {
+      "id": "b-karakalpakiya",
+      "name": "Kazakh border, Central Asia–Center",
+      "short": "Russian gas entry",
+      "lon": 55.975,
+      "lat": 44.903,
+      "coord_source": "atlas",
+      "val": "6.48 bcm (2025)",
+      "detail": "Kazakhstan → Uzbekistan · Russian gas since Oct 2023 · 6.48 bcm (2025)",
+      "merged_from": [
+        "b-karakalpakiya",
+        "border-karakalpakiya"
+      ]
+    },
+    {
+      "id": "b-bu-kz",
+      "name": "Kazakh border, Bukhara–Ural",
+      "short": "Bukhara–Ural border",
+      "lon": 58.519,
+      "lat": 45.558,
+      "coord_source": "atlas",
+      "val": "",
+      "detail": "Uzbekistan ↔ Kazakhstan",
+      "merged_from": [
+        "b-bu-kz"
+      ]
+    },
+    {
+      "id": "b-khiva",
+      "name": "Turkmen border at Khiva",
+      "short": "Khiva crossing",
+      "lon": 60.412,
+      "lat": 41.243,
+      "coord_source": "atlas",
+      "val": "",
+      "detail": "Turkmenistan ↔ Uzbekistan · Central Asia–Center",
+      "merged_from": [
+        "b-khiva",
+        "border-cac-daryalik"
+      ]
+    },
+    {
+      "id": "b-tashkent-kz",
+      "name": "Kazakh border north of Tashkent",
+      "short": "Tashkent–Shymkent border",
+      "lon": 69.3,
+      "lat": 41.55,
+      "coord_source": "atlas",
+      "val": "",
+      "detail": "Uzbekistan ↔ Kazakhstan · eastern trunk",
+      "merged_from": [
+        "b-tashkent-kz",
+        "border-kazakhstan-shymkent-corridor"
+      ]
+    },
+    {
+      "id": "b-tajik",
+      "name": "Tajik border, Denau–Tursunzoda",
+      "short": "Tajik border",
+      "lon": 68.05,
+      "lat": 38.47,
+      "coord_source": "atlas",
+      "val": "0.27 bcm (2024)",
+      "detail": "Uzbekistan → Tajikistan · 0.27 bcm (2024)",
+      "merged_from": [
+        "b-tajik",
+        "border-tajikistan-south"
+      ]
+    },
+    {
+      "id": "b-osh",
+      "name": "Kyrgyz border, Khodjaabad–Osh",
+      "short": "Kyrgyz border",
+      "lon": 72.66,
+      "lat": 40.6,
+      "coord_source": "atlas",
+      "val": "11.4 mcm (Jan–Oct 2024)",
+      "detail": "Uzbekistan → Kyrgyzstan · 11.4 mcm (Jan–Oct 2024)",
+      "merged_from": [
+        "b-osh",
+        "border-kyrgyzstan-osh"
+      ]
+    }
+  ]
+}

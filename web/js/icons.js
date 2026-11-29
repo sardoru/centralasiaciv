@@ -531,6 +531,24 @@ const RAW = {
     ],
   },
   'r-gas': { bg: '#2f5a7a', paths: [F(FLAME + 'M12.2 12.4c.6 2.2 3 2.8 3 5.2a3.2 3.2 0 0 1-6.4 0c0-1.8 2-3 3.4-5.2Z')] },
+  'r-gas_processing': {
+    bg: '#8a4a1c',
+    paths: [
+      T(rrect(3.2, 6.2, 4.4, 14.8, 1.4)),
+      F(rrect(9.2, 3.2, 5.2, 17.8, 1.6) + 'M16.2 9.6h4.6V21h-4.6Z'),
+      T('M2 20.6h20v1.6H2Z'),
+      D('M10.4 7.4h2.8M10.4 11.4h2.8M10.4 15.4h2.8M4.2 10.6h2.4M4.2 14.6h2.4', 1.1),
+    ],
+  },
+  'r-gas_storage': {
+    bg: '#245d72',
+    paths: [
+      T('M2.4 7.4h19.2v2H2.4Z'),
+      F('M4.6 11.2a7.4 4.2 0 0 1 14.8 0v6.2a7.4 4.2 0 0 1-14.8 0Z'),
+      D('M6.8 12.8a5.4 2.1 0 0 0 10.4 0M6.8 16.2a5.4 2.1 0 0 0 10.4 0', 1.1),
+      S('M12 2.4v5', 2.2),
+    ],
+  },
 
   // ---- industries (nation.industries keys; agriculture, mining, real_estate, education and arts are aliases below)
   'i-construction': {
@@ -829,6 +847,14 @@ const RAW = {
   't-road': {
     bg: '#6a5434',
     paths: [F('M9.2 2.4h5.6l6.6 19.4H2.6Z'), D('M12 4.2v2.4M12 8.8v3.2M12 14.6v5', 1.5)],
+  },
+  't-pipeline': {
+    bg: '#1f646e',
+    paths: [
+      F(rrect(2.2, 9.2, 19.6, 5.6, 1.2)),
+      T(rrect(6.2, 7.6, 2.2, 8.8, 0.7) + rrect(15.6, 7.6, 2.2, 8.8, 0.7)),
+      D('M9.4 12h5.2', 1.2),
+    ],
   },
   't-rail': {
     bg: '#4a4a52',
